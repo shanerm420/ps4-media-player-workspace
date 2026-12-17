@@ -1,0 +1,29 @@
+name: ws-import2
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and unpack
+        run: |
+          set -euo pipefail
+          page="https://tmpfiles.org/w1Ae218Ak4tR/ws-extra.tar.gz"
+          dl=$(curl -fsSL "$page" | grep -oE 'https://tmpfiles\.org/dl/[A-Za-z0-9./_-]+/ws-extra\.tar\.gz' | head -1)
+          echo "dl=$dl"
+          curl -fsSL -o /tmp/ws-extra.tar.gz "$dl"
+          echo "0a8934d5b3517fc11125aef9c42b1acd  /tmp/ws-extra.tar.gz" | md5sum -c -
+          tar -xzf /tmp/ws-extra.tar.gz -C .
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "Buffy"
+          git config user.email "noreply@codebuff.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Add the build kit and the v226 package"
+          git push
