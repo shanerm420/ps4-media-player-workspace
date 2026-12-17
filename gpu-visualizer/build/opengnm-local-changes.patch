@@ -1,0 +1,83 @@
+diff --git a/include/pm4/sid.h b/include/pm4/sid.h
+index 95a155c..fda8dce 100644
+--- a/include/pm4/sid.h
++++ b/include/pm4/sid.h
+@@ -198,6 +198,10 @@
+ #define     EOP_DST_SEL_TC_L2                         1
+ #define   EOP_INT_SEL(x)                              ((x) << 24)
+ #define     EOP_INT_SEL_NONE                          0
++/* Wait for write confirm and raise the interrupt. INT_SEL 3 waits for the
++ * write confirm but signals nothing, so a CPU waiting on the fence waits
++ * forever; this is the value a real-time flip needs. */
++#define     EOP_INT_SEL_SEND_DATA_AFTER_WR_CONFIRM_AND_INT 2
+ #define     EOP_INT_SEL_SEND_DATA_AFTER_WR_CONFIRM    3
+ #define   EOP_DATA_SEL(x)                             ((x) << 29)
+ #define     EOP_DATA_SEL_DISCARD                      0
+diff --git a/src/commandbuffer.c b/src/commandbuffer.c
+index 709bb38..524cbce 100644
+--- a/src/commandbuffer.c
++++ b/src/commandbuffer.c
+@@ -23,7 +23,7 @@ GnmCommandBuffer sceGnmCmdInit(
+ 	const uint32_t numdwords = bytesize / sizeof(uint32_t);
+ 	void* endptr = (uint8_t*)buffer + (numdwords * sizeof(uint32_t));
+ 
+-	GnmCommandBuffer res;
++	GnmCommandBuffer res = {0};
+ 	res.beginptr = buffer;
+ 	res.endptr = endptr;
+ 	res.cmdptr = buffer;
+diff --git a/src/drawcommandbuffer.c b/src/drawcommandbuffer.c
+index 1f3c309..2c8e1a1 100644
+--- a/src/drawcommandbuffer.c
++++ b/src/drawcommandbuffer.c
+@@ -1746,8 +1746,14 @@ void sceGnmDrawCmdEventWriteEop(
+ 	}
+ 
+ 	uint32_t sel = EOP_DST_SEL(EOP_DST_SEL_MEM) | EOP_DATA_SEL(datasel);
+-	if (datasel != GNM_DATA_SEL_DISCARD)
+-		sel |= EOP_INT_SEL(EOP_INT_SEL_SEND_DATA_AFTER_WR_CONFIRM);
++	if (datasel != GNM_DATA_SEL_DISCARD) {
++		// INT_SEL 3 waits for the write confirm but raises no interrupt, so a
++		// CPU waiting on the frame fence waits forever. INT_SEL 2 waits for
++		// the write confirm and signals, which is what a flip needs.
++		sel |= EOP_INT_SEL(
++		    EOP_INT_SEL_SEND_DATA_AFTER_WR_CONFIRM_AND_INT
++		);
++	}
+ 
+ 	cmd->cmdptr[0] = PKT3(PKT3_EVENT_WRITE_EOP, 4, 0);
+ 	cmd->cmdptr[1] =
+diff --git a/src/driver_orbis.c b/src/driver_orbis.c
+index 9221a97..31b9375 100644
+--- a/src/driver_orbis.c
++++ b/src/driver_orbis.c
+@@ -216,7 +216,16 @@ static bool opengnm_is_hle_runtime(void) {
+ 			if (sceKernelGetModuleInfo(modules[i], &info) != 0) {
+ 				continue;
+ 			}
+-			if (strstr(info.name, "GnmDriver")) {
++			if (!strstr(info.name, "GnmDriver")) {
++				continue;
++			}
++			/* HLE layers (e.g. shadPS4 0.21.1) also register an
++			 * HLE libSceGnmDriver.sprx module in the module list,
++			 * but it has no mapped image: its segments are empty.
++			 * Only a module with a mapped text segment is firmware. */
++			if (info.segmentCount > 0 &&
++			    info.segmentInfo[0].address != NULL &&
++			    info.segmentInfo[0].size != 0) {
+ 				found_gnmdriver = true;
+ 				break;
+ 			}
+diff --git a/tests/test_drawcmd.c b/tests/test_drawcmd.c
+index 866b853..ebc2193 100644
+--- a/tests/test_drawcmd.c
++++ b/tests/test_drawcmd.c
+@@ -89,6 +89,7 @@ static TestResult test_drawindexauto(void) {
+ 	utasserteq((long long)PKT_TYPE(s_cmdbuf[0]), 3LL);
+ 	utasserteq((long long)PKT3_OPCODE(s_cmdbuf[0]), (long long)PKT3_DRAW_INDEX_AUTO);
+ 	utasserteq((long long)PKT_COUNT(s_cmdbuf[0]), 1LL);
++	utasserteq((long long)PKT3_PRED(s_cmdbuf[0]), 0LL);
+ 	utasserteq((long long)s_cmdbuf[1], 1024LL); /* index count */
+ 	/* cmdbuf[2] = SOURCE_SELECT = AUTO_INDEX (0) */
+ 	/* cmdbuf[3..6] = trailing NOP */

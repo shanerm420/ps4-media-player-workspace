@@ -1,0 +1,65 @@
+#!/bin/sh
+# glslc-compatible shim for the host build.
+#
+# The freegnm triangle Makefile expects `glslc -fshader-stage=... input -o output`.
+# The host has the Khronos glslang 16.7 release, which is the same front end glslc
+# wraps.  This translates the one flag form the GPU probe uses, then invokes
+# glslangValidator to emit SPIR-V.  opengnm-psbc consumes that SPIR-V.
+set -eu
+
+GLSLANG=${GLSLANG_VALIDATOR:-"$(CDPATH= cd -- "$(dirname -- "$0")/../toolchain" && pwd)/bin/glslangValidator"}
+if [ "$#" -eq 1 ] && { [ "$1" = "--version" ] || [ "$1" = "-v" ]; }; then
+    exec "$GLSLANG" --version
+fi
+stage=
+input=
+output=
+
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        -fshader-stage=*)
+            stage=${1#-fshader-stage=}
+            ;;
+        -o)
+            shift
+            output=${1:-}
+            ;;
+        -fshader-stage)
+            shift
+            stage=${1:-}
+            ;;
+        -*)
+            # The probe does not use other glslc options.  Ignore them rather
+            # than silently treating one as an input file.
+            ;;
+        *)
+            if [ -z "$input" ]; then
+                input=$1
+            else
+                echo "glslc shim: more than one input file is not supported" >&2
+                exit 2
+            fi
+            ;;
+    esac
+    shift
+done
+
+if [ -z "$stage" ] || [ -z "$input" ] || [ -z "$output" ]; then
+    echo "usage: glslc -fshader-stage=<vertex|fragment> <input> -o <output>" >&2
+    exit 2
+fi
+
+case "$stage" in
+    vertex)   glslang_stage=vert ;;
+    fragment) glslang_stage=frag ;;
+    compute)  glslang_stage=comp ;;
+    geometry) glslang_stage=geom ;;
+    tesscontrol) glslang_stage=tesc ;;
+    tesseval) glslang_stage=tese ;;
+    *)
+        echo "glslc shim: unsupported stage '$stage'" >&2
+        exit 2
+        ;;
+esac
+
+exec "$GLSLANG" -V -S "$glslang_stage" "$input" -o "$output"

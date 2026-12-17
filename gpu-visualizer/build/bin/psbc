@@ -1,0 +1,10 @@
+#!/bin/sh
+# PS4 GFX7 wrapper around the host-built opengnm-psbc.
+#
+# The freegnm example makefiles invoke `psbc` and expect a PS4 shader binary.
+# opengnm-psbc defaults to PS5/GFX10.3, so this wrapper selects the base PS4
+# target (-4) while preserving every other argument.
+set -eu
+
+PSBC_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/../opengnm-probe/opengnm-psbc" && pwd)
+exec "$PSBC_DIR/opengnm-psbc" -4 "$@"

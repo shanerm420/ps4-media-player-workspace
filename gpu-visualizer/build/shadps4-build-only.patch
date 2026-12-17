@@ -1,0 +1,86 @@
+diff --git a/externals/CMakeLists.txt b/externals/CMakeLists.txt
+index cbe9219..350e568 100644
+--- a/externals/CMakeLists.txt
++++ b/externals/CMakeLists.txt
+@@ -330,8 +330,8 @@ if (WIN32)
+ elseif (APPLE)
+     set(ALSOFT_BACKEND_COREAUDIO ON CACHE BOOL "" FORCE)
+ else()
+-    set(ALSOFT_BACKEND_ALSA ON CACHE BOOL "" FORCE)
+-    set(ALSOFT_BACKEND_PULSEAUDIO ON CACHE BOOL "" FORCE)
++    set(ALSOFT_BACKEND_ALSA OFF CACHE BOOL "" FORCE)
++    set(ALSOFT_BACKEND_PULSEAUDIO OFF CACHE BOOL "" FORCE)
+     set(ALSOFT_BACKEND_PIPEWIRE OFF CACHE BOOL "" FORCE)
+ endif()
+ # Headless-safe
+diff --git a/src/common/logging/log.cpp b/src/common/logging/log.cpp
+index d527614..64d9db9 100644
+--- a/src/common/logging/log.cpp
++++ b/src/common/logging/log.cpp
+@@ -195,14 +195,31 @@ void UpdateSinks() {
+     }
+ }
+ 
++namespace {
++std::vector<std::string> SplitByChar(std::string_view text, char sep) {
++    std::vector<std::string> parts;
++    std::string current;
++    for (const char c : text) {
++        if (c == sep) {
++            parts.push_back(std::move(current));
++            current.clear();
++        } else {
++            current.push_back(c);
++        }
++    }
++    parts.push_back(std::move(current));
++    return parts;
++}
++} // namespace
++
+ void UpdateLogLevels(std::string_view log_filter) {
+     spdlog::level default_log_level = spdlog::level::info;
+     std::unordered_map<std::string, spdlog::level> log_level_per_class;
+ 
+     if (EmulatorSettings.IsLogEnable()) {
+         for (const auto class_level : std::views::split(log_filter, ' ')) {
+-            const auto class_level_pair =
+-                std::views::split(class_level, ':') | std::ranges::to<std::vector<std::string>>();
++            const std::string class_level_str(class_level.begin(), class_level.end());
++            const auto class_level_pair = SplitByChar(class_level_str, ':');
+ 
+             if (class_level_pair.size() != 2) {
+                 LOG_ERROR(Config, "bad log filter provided");
+@@ -210,12 +227,10 @@ void UpdateLogLevels(std::string_view log_filter) {
+             }
+ 
+             if (class_level_pair.front()[0] == '*') {
+-                default_log_level = spdlog::level_from_str(class_level_pair.back() |
+-                                                           std::ranges::to<std::string>());
++                default_log_level = spdlog::level_from_str(class_level_pair.back());
+             } else {
+-                log_level_per_class[class_level_pair.front() | std::ranges::to<std::string>()] =
+-                    spdlog::level_from_str(class_level_pair.back() |
+-                                           std::ranges::to<std::string>());
++                log_level_per_class[class_level_pair.front()] =
++                    spdlog::level_from_str(class_level_pair.back());
+             }
+         }
+     }
+diff --git a/src/core/libraries/font/fontft_internal.h b/src/core/libraries/font/fontft_internal.h
+index c9f788c..34dd497 100644
+--- a/src/core/libraries/font/fontft_internal.h
++++ b/src/core/libraries/font/fontft_internal.h
+@@ -109,10 +109,10 @@ namespace Libraries::Font::Internal {
+ struct alignas(16) LayoutWord {
+     std::array<u32, 4> words{};
+ 
+-    constexpr u8* data() {
++    u8* data() {
+         return reinterpret_cast<u8*>(words.data());
+     }
+-    constexpr const u8* data() const {
++    const u8* data() const {
+         return reinterpret_cast<const u8*>(words.data());
+     }
+ };

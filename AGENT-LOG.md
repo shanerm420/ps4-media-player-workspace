@@ -56,7 +56,8 @@ Keep entries short. Point to the evidence file instead of copying it.
   640x360 and 960x540, seven channel values differ by 1/255 at 1920x1080.
 - Shipped package: `files/Ultimate-Media-Player-v226.pkg` (in the Freebuff
   workspace), MD5 `6a1d947f90faa0c46f1450e28b1b910e`, build id
-  `v2.26-56ac1de0c635`.
+  `v2.26-56ac1de0c635`. The same file is now at `releases/Ultimate-Media-Player-v226.pkg`
+  (see 2026-12-17 entry below).
 - Host gates at v226's source, 8/8 (`tools/session.py prove all`): check-pkg 27/27
   from the build and from the root, prove-guards 22 looks / 0 differ, check-visuals
   22 registered / 20 rebuilt / 0 problems, aaa-bar 0 problems, check-manifest 30/30,
@@ -140,6 +141,8 @@ Changes:
   word as the ReadConst base (`address32_hi = 0` shaders).
 - Two earlier shadPS4 build changes stay build-only and are not in this repository:
   `externals/CMakeLists.txt`, `src/common/logging/log.cpp`, `fontft_internal.h`.
+  (Later added as `gpu-visualizer/build/shadps4-build-only.patch` — see the last
+  2026-12-17 entry.)
 
 Final package (same file as the workspace copy `gpu-proof/gpuvis/GPUVIS00001.pkg`):
 `gpu-visualizer/gpuvis/GPUVIS00001.pkg` — 6,619,136 bytes, MD5
@@ -185,6 +188,25 @@ Emulator run (`run-app0-fix2.log`, shadPS4 0.21.1 WIP built from source at HEAD
 - The old `shanerm420/ps4-media-player` repository keeps its 2026-11-26 state; its
   description now points here.
 - Evidence: none (repository work).
+
+### 2026-12-17 — Build kit and the v226 package added to the repository
+
+- Added `gpu-visualizer/build/` — the local edits that were not yet kept as patches:
+  `shadps4-build-only.patch` (3 build-only shadPS4 files),
+  `freegnm-examples-descset.patch` (`shared/src/misc.c` descriptor tables in `.bss`),
+  `opengnm-local-changes.patch` (EOP `INT_SEL 2`, zero-init, HLE detection, test),
+  `opengnm-psbc-host-build.patch` and `config.host.mak` (host PSBC Makefile repair),
+  plus `env.workspace.sh` and the `bin/` wrappers (`glslc`, `psbc`, `clang++`).
+  `build/README.md` names the upstream commits and the apply order.
+- Added `releases/Ultimate-Media-Player-v226.pkg` (copied from
+  `player/files/Ultimate-Media-Player-v226.pkg`, MD5
+  `6a1d947f90faa0c46f1450e28b1b910e`, build id `v2.26-56ac1de0c635`).
+- `README.md` and `gpu-visualizer/README.md` now say what is in the repository and
+  what stays out (old packages, design PNGs, upstream trees, Sony modules).
+- Why: the owner asked whether the repository holds everything a future agent
+  needs. The answer was no until these files were added.
+- Evidence: none (files and documentation). Files: `gpu-visualizer/build/`,
+  `releases/`, `README.md`, `AGENT-LOG.md`, `gpu-visualizer/README.md`.
 
 ---
 

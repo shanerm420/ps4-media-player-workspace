@@ -30,26 +30,34 @@ The valid GPU visualizer package is `gpu-visualizer/gpuvis/GPUVIS00001.pkg`:
 |---|---|
 | `AGENT-LOG.md` | The log of everything done: date, change, evidence, what is verified and what is not. **Read this second.** |
 | `AGENTS.md` | Rules for agents, and the rule that keeps the log current. |
+| `releases/` | Current player package for the console: `Ultimate-Media-Player-v226.pkg` (6,619,136 bytes, MD5 `6a1d947f90faa0c46f1450e28b1b910e`). The GPU visualizer package is in `gpu-visualizer/gpuvis/`. |
 | `player/` | Current media player project: `rebuild/` (v226 renderer), `src/`, `docs/` (including `PROGRESS.md`, `LEDGER.md`, `MORNING-BRIEFING.md`, `GPU-VISUALIZER-APP-BRIEF.md`, `BUILDER-DIRECTIVES.md`), `tools/`, `files/bench/`, `files/gates/`, `files/design/baseline.json`, `Makefile`. |
 | `gpu-visualizer/gpuvis/` | Standalone GPU Synthwave visualizer: `src/main.c`, shaders (`.glsl` + built `.sb`), `Makefile`, package metadata, final package. |
 | `gpu-visualizer/shadps4-sim/` | Emulator proof: `REPORT.md`, passing and failing run logs, patches, shader dumps, frame capture, emulator hash. |
 | `gpu-visualizer/opengnm-probe/` | GNM probe: `REPORT.md`, `HOST-BUILD.md`, host PM4 validation, and the patched `opengnm` and `freegnm-examples` sources used to build the app. |
+| `gpu-visualizer/build/` | Host build kit: local-change patches (`shadps4-build-only.patch`, `freegnm-examples-descset.patch`, `opengnm-local-changes.patch`, `opengnm-psbc-host-build.patch`), `config.host.mak`, `env.workspace.sh`, and the `bin/` wrappers (`glslc`, `psbc`, `clang++`). `build/README.md` names the upstream commits. |
 | `gpu-visualizer/history/` | Earlier EOP evidence logs (2026-12-06 to 2026-12-09). |
 
 ## What is NOT in this repository
 
 These stay in the Freebuff cloud workspace (`/workspace/chats/...`):
 
-- Older player packages (v194 to v225) and the GPU lab packages. Only v226 and
-  `GPUVIS00001.pkg` matter now.
+- Older player packages (v194 to v225) and the GPU lab packages
+  (`PS4GL-Cube/Selftest/Bloom/Vis.pkg`).
 - The 45 MB design comps and target renders under `player/files/design/`
   (the lock file `baseline.json` is here).
-- `_scratch/`, preview renders, and host-only build outputs (`eboot.bin`, ELF files).
+- `_scratch/`, preview renders, and host-only build outputs (`eboot.bin`, ELF files,
+  `.o` objects).
 - Sony runtime modules (`libc.prx`, `libSceFios2.prx`, `right.sprx`). They are not
   ours to publish. A builder gets them from the OpenOrbis toolchain or an existing
   package, as `gpu-visualizer/opengnm-probe/HOST-BUILD.md` says.
-- `opengnm-psbc` (the 414 MB Mesa/PSBC host compiler tree) and the shadPS4
-  source/build tree under `scratch/`.
+- The full upstream trees: `opengnm-psbc` (the 414 MB Mesa/PSBC host compiler), the
+  shadPS4 source/build tree under `scratch/`, and the shared glslang, Vulkan-Headers
+  and SPIRV-Headers trees. `gpu-visualizer/build/README.md` names the upstream
+  commits, and every local change is kept here as a patch.
+
+All source, documents, patches and the current packages are in this repository.
+The Freebuff workspace copy is not needed to continue.
 
 ## Other repositories
 
@@ -57,8 +65,8 @@ These stay in the Freebuff cloud workspace (`/workspace/chats/...`):
   repository. Its `main` is commit `fe9776a` from 2026-11-26 (v194 era) and does not
   hold the December work. Its description points here.
 - Upstream sources: `PS4-OpenGNM/opengnm`, `PS4-OpenGNM/freegnm-examples`,
-  `PS4-OpenGNM/opengnm-psbc`, and shadPS4. This repository carries the local changes
-  as patched source and as `.patch` files.
+  `PS4-OpenGNM/opengnm-psbc`, and `shadPS4-emu/shadPS4`. This repository carries the
+  local changes as patched source and as `.patch` files.
 
 ## Next steps
 

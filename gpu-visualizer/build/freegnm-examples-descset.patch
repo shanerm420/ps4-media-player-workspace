@@ -1,0 +1,39 @@
+diff --git a/shared/src/misc.c b/shared/src/misc.c
+index 1d99b54..139c8b1 100644
+--- a/shared/src/misc.c
++++ b/shared/src/misc.c
+@@ -612,11 +612,16 @@ void clearcolortarget(
+ 		colorbuf[i] = clearvalue[i];
+ 	}
+ 
+-	ClearDescSet* descset = gnmCmdAllocInside(cmd, sizeof(ClearDescSet), 4);
+-	*descset = (ClearDescSet) {
++	// The psbc-built clear shader reads the descriptor table address as a
++	// 32-bit value from PS user SGPR 2 (usage slot startregister=2,
++	// address32_hi=0: the table must be below 4 GB). Garlic memory is above
++	// 4 GB, so the table is a static in .bss. Separate statics for the color
++	// and depth clears keep both draws valid in one command buffer.
++	static ClearDescSet descset;
++	descset = (ClearDescSet) {
+ 		.buf = gnmCreateConstBuffer(colorbuf, sizeof(float) * 4),
+ 	};
+-	gnmDrawCmdSetPointerUserData(cmd, GNM_STAGE_PS, 0, descset);
++	gnmDrawCmdSetPointerUserData(cmd, GNM_STAGE_PS, 2, &descset);
+ 
+ 	// set viewport
+ 	const uint32_t width = rt->size.width;
+@@ -682,11 +687,11 @@ void cleardepthtarget(
+ 		colorbuf[i] = 0.0;
+ 	}
+ 
+-	ClearDescSet* descset = gnmCmdAllocInside(cmd, sizeof(ClearDescSet), 4);
+-	*descset = (ClearDescSet) {
++	static ClearDescSet descset;
++	descset = (ClearDescSet) {
+ 		.buf = gnmCreateConstBuffer(colorbuf, sizeof(float) * 4),
+ 	};
+-	gnmDrawCmdSetPointerUserData(cmd, GNM_STAGE_PS, 0, descset);
++	gnmDrawCmdSetPointerUserData(cmd, GNM_STAGE_PS, 2, &descset);
+ 
+ 	// set viewport
+ 	const uint32_t width = gnmDrtGetWidth(drt);

@@ -9,6 +9,7 @@ repository root for the history and the current hashes.
 | `gpuvis/` | The app: `src/main.c`, `Makefile`, shaders (`assets/shaders/synth.vert.glsl`, `synth.frag.glsl`; `assets/misc/clear.frag.glsl`), built shader binaries (`.sb`), `sce_sys/` metadata, and the final package `GPUVIS00001.pkg`. |
 | `shadps4-sim/` | Emulator proof. Start with `REPORT.md`. `run-app0-fix2.log` is the passing run; `run-app0.log`, `run-app0-fix1.log`, `run-pkg-direct.log` are earlier failures. `emulator-frame.png` is one captured frame. The `.patch` files at the top level: `flatten-zero-hi.patch`, `pm4-irq.patch` and `irq-undocumented.patch` (shadPS4; `pm4-irq.patch` is the active form), and `opengnm-hle-detect.patch` (opengnm). `shadps4.sha256`, `source-head.txt`. `shader-dumps-fix2/` has the 42 IR/SRT/ASL/SPIR-V dumps from the passing run. |
 | `opengnm-probe/` | `REPORT.md`, `HOST-BUILD.md`, `host-validation/` (OPENGNM_GENERIC PM4 captures and validators), and the patched sources: `opengnm/` (`driver_orbis.c` HLE check; EOP `INT_SEL 2` in `include/pm4/sid.h` and `src/drawcommandbuffer.c`) and `freegnm-examples/` (`shared/src/misc.c` descriptor tables in `.bss`; `triangle/` example). |
+| `build/` | Host build kit: `shadps4-build-only.patch`, `freegnm-examples-descset.patch`, `opengnm-local-changes.patch`, `opengnm-psbc-host-build.patch`, `config.host.mak`, `env.workspace.sh`, and `bin/` wrappers (`glslc`, `psbc`, `clang++`). `build/README.md` names the upstream commits and the apply order. |
 | `history/` | Earlier EOP evidence logs from 2026-12-06 to 2026-12-09. |
 
 ## Package
@@ -29,9 +30,10 @@ Older MD5s are superseded; see the table in `AGENT-LOG.md`.
 - Sony runtime modules (`sce_module/libc.prx`, `libSceFios2.prx`,
   `sce_sys/about/right.sprx`) — they are not ours to publish. Supply them from your
   toolchain or an existing package (`RUNTIME_MODULE_DIR=...`).
-- `opengnm-psbc` (the host PSBC shader compiler tree, 414 MB), `Vulkan-Headers`,
-  `SPIRV-Headers`, and the shared glslang toolchain. `HOST-BUILD.md` says what is
-  needed.
+- The upstream trees `opengnm-psbc` (the host PSBC shader compiler tree, 414 MB),
+  `Vulkan-Headers`, `SPIRV-Headers`, the shared glslang toolchain, and the shadPS4
+  source tree. `HOST-BUILD.md` and `build/README.md` name the commits and the patches
+  that go on them.
 - The older lab packages (`PS4GL-Cube/Selftest/Bloom/Vis.pkg`) and the opengnm
   hardware-smoke package.
 
@@ -48,5 +50,6 @@ make -C gpu-visualizer/gpuvis \
 ```
 
 The workspace build used the `env.sh` helper (clang 18, ld.lld, glslang 16.7,
-`opengnm-psbc`, `gpu-proof/bin/glslc` and `gpu-proof/bin/psbc` shims). The package
-container hash changes on every build; compare extracted contents when it matters.
+`opengnm-psbc`, `gpu-proof/bin/glslc` and `gpu-proof/bin/psbc` shims). Copies are in
+`build/` as `env.workspace.sh` and `build/bin/`. The package container hash changes
+on every build; compare extracted contents when it matters.
