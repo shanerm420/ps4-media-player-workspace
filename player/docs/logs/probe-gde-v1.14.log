@@ -1,0 +1,67 @@
+probe-port: started, build v1.14-960dd084ed73
+probe-port: neo mode 0
+probe-port: app category gde - the only difference from the other stamp of this probe
+before: sceSysmoduleLoadModuleInternal(USER_SERVICE, AUDIOOUT)
+user: LoadModule(USER_SERVICE) rc=0x00000000 ok
+user: LoadModule(AUDIOOUT) rc=0x00000000 ok
+before: sceUserServiceInitialize
+user: Initialize rc=0x00000000 ok
+user: GetInitialUser rc=0x00000000 uid=0x11BBD17D
+before: sceAudioOutInit
+init: sceAudioOutInit rc=0x00000000 ok
+before: sceAudioOutOpen(port=0 C-main, uid=0x11BBD17D, grain=2048, rate=48000)
+open: C-main grain=2048 rc=0x809B0001 unmapped - read it against orbis/_types/errors.h
+before: sceAudioOutOpen(port=0 C-main, uid=0x11BBD17D, grain=256, rate=48000)
+open: C-main grain=256 rc=0x809B0001 unmapped - read it against orbis/_types/errors.h
+before: sceAudioOutOpen(port=0 C-main, uid=0x11BBD17D, grain=1024, rate=48000)
+open: C-main grain=1024 rc=0x809B0001 unmapped - read it against orbis/_types/errors.h
+before: sceAudioOutOpen(port=0 C-main, uid=0x11BBD17D, grain=512, rate=48000)
+open: C-main grain=512 rc=0x809B0001 unmapped - read it against orbis/_types/errors.h
+before: sceAudioOutOpen(port=0 C-main, uid=0x11BBD17D, grain=960, rate=48000)
+open: C-main grain=960 rc=0x80260006 AUDIO_OUT INVALID_SIZE (block size not accepted)
+sweep: 960 is the size v1.12 used on both ports - if it is the only refusal, that was the whole bug
+sweep: C-main refused every block size - this port is closed to a gd title, which is itself the answer
+before: sceAudioOutOpen(port=1 A-bgm, uid=0x11BBD17D, grain=2048, rate=48000)
+open: A-bgm grain=2048 rc=0x809B0001 unmapped - read it against orbis/_types/errors.h
+before: sceAudioOutOpen(port=1 A-bgm, uid=0x11BBD17D, grain=256, rate=48000)
+open: A-bgm grain=256 rc=0x809B0001 unmapped - read it against orbis/_types/errors.h
+before: sceAudioOutOpen(port=1 A-bgm, uid=0x11BBD17D, grain=1024, rate=48000)
+open: A-bgm grain=1024 rc=0x809B0001 unmapped - read it against orbis/_types/errors.h
+before: sceAudioOutOpen(port=1 A-bgm, uid=0x11BBD17D, grain=512, rate=48000)
+open: A-bgm grain=512 rc=0x809B0001 unmapped - read it against orbis/_types/errors.h
+before: sceAudioOutOpen(port=1 A-bgm, uid=0x11BBD17D, grain=960, rate=48000)
+open: A-bgm grain=960 rc=0x80260006 AUDIO_OUT INVALID_SIZE (block size not accepted)
+sweep: 960 is the size v1.12 used on both ports - if it is the only refusal, that was the whole bug
+sweep: A-bgm refused every block size - this port is closed to a gd title, which is itself the answer
+probe-port: 440=BGM 880=MAIN 660=BGM+lease; start a game any time; first tone in 10 s
+countdown: 10
+countdown: 9
+countdown: 8
+countdown: 7
+countdown: 6
+countdown: 5
+countdown: 4
+countdown: 3
+countdown: 2
+countdown: 1
+cycle: 1 of 2 begins
+arm: A-bgm skipped - the port never opened in the sweep
+arm: C-main skipped - the port never opened in the sweep
+arm: B-bgm-lease skipped - the port never opened in the sweep
+cycle: 2 of 2 begins
+arm: A-bgm skipped - the port never opened in the sweep
+arm: C-main skipped - the port never opened in the sweep
+arm: B-bgm-lease skipped - the port never opened in the sweep
+summary: uid=0x11BBD17D bgm grain=0 main grain=0 lease=0x7FFFFFFF
+before: sceLncUtilInitialize
+launch: Initialize rc=0x00000000 ok
+before: sceLncUtilStartLaunchAppByTitleId("CUSA02012", NULL, NULL)
+launch: StartLaunch(NULL) rc=0x80940005 unmapped - read it against orbis/_types/errors.h
+before: sceLncUtilStartLaunchAppByTitleId with a 32-byte param block, user 0x11BBD17D
+launch: StartLaunch(param) rc=0x80020016 KERNEL EINVAL (argument shape)
+before: sceLncUtilLaunchApp("CUSA02012", NULL, NULL)
+launch: LaunchApp(NULL) rc=0x80940005 unmapped - read it against orbis/_types/errors.h
+launch: done - a non-negative answer means the system accepted it
+verdict: category gde; BGM port REFUSED every block size - see the sweep lines; MAIN port REFUSED every block size; lease never attempted
+verdict: the tones are the test - whatever is still audible over a running game is the answer for a gde title
+probe-port: done

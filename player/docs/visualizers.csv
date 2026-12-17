@@ -1,0 +1,46 @@
+style,name,status,world,budget_ms,render,retired,target_1920,target_960
+
+0,SPECTRUM,rebuilt,prism on a night sea,50,files/design/comps/00-spectrum.png,,files/design/targets/01-SPECTRUM-1920.png,files/design/targets/01-SPECTRUM-960.png
+
+1,WAVEFORM,rebuilt,lake at night,50,files/design/comps/01-waveform.png,,files/design/targets/03-WAVEFORM-1920.png,files/design/targets/03-WAVEFORM-960.png
+
+2,RADIAL,rebuilt,lighthouse lamp room,50,files/design/comps/02-radial.jpg,,files/design/targets/02-RADIAL-1920.png,files/design/targets/02-RADIAL-960.png
+
+3,PULSE,rebuilt,flooded tunnel with a heart of light,50,files/design/comps/03-pulse.jpg,,files/design/targets/00-PULSE-1920.png,files/design/targets/00-PULSE-960.png
+
+4,MIRROR,rebuilt,flooded colonnade,50,files/design/comps/04-mirror.jpg,,files/design/targets/04-MIRROR-1920.png,files/design/targets/04-MIRROR-960.png
+
+5,BLOCKS,rebuilt,cube shell over a black mirror,50,files/design/comps/05-blocks.png,,files/design/targets/05-BLOCKS-1920.png,files/design/targets/05-BLOCKS-960.png
+
+6,SCOPE,rebuilt,phosphor tube Lissajous,50,files/design/comps/06-scope.jpg,,files/design/targets/06-SCOPE-1920.png,files/design/targets/06-SCOPE-960.png
+
+7,ORBIT,reference,ringed planet over a neon grid,50,files/design/comps/07-orbit.png,,files/design/targets/07-ORBIT-1920.png,files/design/targets/07-ORBIT-960.png
+
+8,LIQUID,reference,splash crown and ripples,50,files/design/comps/08-liquid.png,,files/design/targets/08-LIQUID-1920.png,files/design/targets/08-LIQUID-960.png
+
+9,NEON,rebuilt,wet brick alley with a tube sign,50,files/design/comps/09-neon.jpg,,files/design/targets/09-NEON-1920.png,files/design/targets/09-NEON-960.png
+
+10,FLAG,rebuilt,backlit silk in a spotlight,50,files/design/comps/10-flag.jpg,,files/design/targets/10-FLAG-1920.png,files/design/targets/10-FLAG-960.png
+
+11,DANCE,rebuilt,club stage,50,files/design/comps/11-dance.png,,files/design/targets/11-DANCE-1920.png,files/design/targets/11-DANCE-960.png
+
+12,WORM,rebuilt,deep trench animal,50,files/design/comps/12-worm.png,,files/design/targets/12-WORM-1920.png,files/design/targets/12-WORM-960.png
+
+13,WINDMILL,rebuilt,field at dusk with a turning mill,50,files/design/comps/13-windmill.png,,files/design/targets/13-WINDMILL-1920.png,files/design/targets/13-WINDMILL-960.png
+
+14,DANCE 2,rebuilt,basement lab dancer,50,files/design/comps/14-dance-2.png,,files/design/targets/14-DANCE 2-1920.png,files/design/targets/14-DANCE 2-960.png
+
+15,DANCE 3,rebuilt,theatre proscenium solo,50,files/design/comps/15-dance-3.png,,files/design/targets/15-DANCE 3-1920.png,files/design/targets/15-DANCE 3-960.png
+
+16,RAVE DJ,rebuilt,booth from behind with lasers,50,files/design/comps/16-rave-dj.png,,files/design/targets/16-RAVE DJ-1920.png,files/design/targets/16-RAVE DJ-960.png
+
+17,TESSERACT,rebuilt,centred hypercube,50,files/design/comps/17-tesseract.png,,files/design/targets/17-TESSERACT-1920.png,files/design/targets/17-TESSERACT-960.png
+
+18,AURORA,rebuilt,curtains of light over a frozen lake,50,files/design/comps/18-aurora.jpg,,files/design/targets/18-AURORA-1920.png,files/design/targets/18-AURORA-960.png
+
+19,RAIN,rebuilt,a city window at night,50,files/design/comps/19-rain.jpg,,files/design/targets/19-RAIN-1920.png,files/design/targets/19-RAIN-960.png
+
+20,SOLAR,rebuilt,the surface of a star,50,files/design/comps/20-solar.jpg,,files/design/targets/20-SOLAR-1920.png,files/design/targets/20-SOLAR-960.png
+
+21,CIRCUIT,rebuilt,a board at night,50,files/design/comps/21-circuit.jpg,,files/design/targets/21-CIRCUIT-1920.png,files/design/targets/21-CIRCUIT-960.png
+

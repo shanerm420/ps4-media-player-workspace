@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MediaContainer size="2">
+ <Directory key="1" title="Movies" type="movie" art="/library/sections/1/art"/>
+ <Directory key="2" title="Music" type="artist" art="/library/sections/2/art"/>
+</MediaContainer>

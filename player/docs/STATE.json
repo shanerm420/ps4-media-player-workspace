@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "what_this_is": "The values a gate can check, and the measured dead ends a session must not repeat. Prose lives in docs/PROGRESS.md; tools/session.py reads this file, never writes it, and fails when the tree disagrees.",
+
+  "shipped": {
+    "package": "files/Ultimate-Media-Player-v226.pkg",
+    "md5": "6a1d947f90faa0c46f1450e28b1b910e",
+    "version": "2.26",
+    "build_id": "v2.26-56ac1de0c635",
+    "source_id": "56ac1de0c635"
+  },
+
+  "working": null,
+
+  "console": {
+    "last_verified_version": "1.38",
+    "date": "2026-11-25",
+    "scope": "home screen only"
+  },
+
+  "register": {
+    "looks": 22,
+    "rebuilt": 20,
+    "reference": 2
+  },
+
+  "ruled_out": [
+    {
+      "date": "2026-12-04",
+      "what": "shared per-pixel harness tables (fx/fy columns, vignette column term, exact dither table)",
+      "why": "pixel-identical at 640x360 and 960x540 but no gain on the same bench (RAVE 49.94 vs 48.23 ms); reverted rather than ship an unproven change"
+    },
+    {
+      "date": "2026-12-04",
+      "what": "tabulating RAVE DJ's wall as the way under 50 ms",
+      "why": "the measured split put the cost in divisions, not arithmetic; the one-division beam algebra reached the line instead (75.8 -> 48.2 ms)"
+    },
+    {
+      "date": "2026-12-02",
+      "what": "an AABB reject in crowd_seg for DANCE",
+      "why": "measured worse, 78-81 ms against 75.5, because the reject cost more than the work it skipped; reverted"
+    },
+    {
+      "date": "2026-12-01",
+      "what": "optimising soft()'s wide tail for TESSERACT's core",
+      "why": "three attempts defeated by the tail; rasterizing the edges into a layer cut 240 -> 38 ms instead"
+    },
+    {
+      "date": "2026-12-03",
+      "what": "a second package for the GPU visualizers (BREW00202)",
+      "why": "withdrawn: a second deliverable splits what the owner installs and doubles what must be tested; the code stays as research"
+    }
+  ],
+
+  "open": [
+    {
+      "id": "C1",
+      "gate": "console",
+      "needs": "owner",
+      "text": "v226 has never run on the PS4. Launch, log, one look on the TV, the pad and the pacing are the only things left, and none of them can be measured in this workspace.",
+      "next": "FTP files/Ultimate-Media-Player-v226.pkg (MD5 6a1d947f90faa0c46f1450e28b1b910e) to /data/pkg/, install it from Hdd, run it, then pull app.log and any BMP in shots/",
+      "accept": "a v226 app.log that reaches the first per-second summary line, plus the owner's one-line verdict on a look on the TV"
+    }
+  ]
+}

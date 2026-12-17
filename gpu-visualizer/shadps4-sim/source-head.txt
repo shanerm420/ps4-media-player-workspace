@@ -1,0 +1,7 @@
+6e1902d9fd6176739b22c131e49d5584014f6fac
+  externals/CMakeLists.txt                           |  4 +--
+  src/common/logging/log.cpp                         | 29 ++++++++++++++++------
+  src/core/libraries/font/fontft_internal.h          |  4 +--
+  .../ir/passes/flatten_extended_userdata_pass.cpp   |  8 +++++-
+  src/video_core/amdgpu/pm4_cmds.h                   | 10 +++++---
+  5 files changed, 39 insertions(+), 16 deletions(-)

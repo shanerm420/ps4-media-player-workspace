@@ -1,0 +1,9 @@
+{"server":"ia801504.us.archive.org","dir":"/12/items/night_of_the_living_dead",
+ "metadata":{"identifier":"night_of_the_living_dead","title":"Night of the Living Dead"},
+ "files":[
+  {"name":"night_of_the_living_dead_thumb.jpg","format":"Thumbnail","size":"12034"},
+  {"name":"night_of_the_living_dead_spectrogram.png","format":"Spectrogram","size":"900112"},
+  {"name":"night_of_the_living_dead_64kb.mp3","format":"VBR MP3","size":"26500000","length":"5760.2"},
+  {"name":"Night of the Living Dead (1968).mp4","format":"h.264","size":"530000000","length":"5760.2"},
+  {"name":"night_of_the_living_dead_files.xml","format":"Metadata","size":"1200"}
+ ]}

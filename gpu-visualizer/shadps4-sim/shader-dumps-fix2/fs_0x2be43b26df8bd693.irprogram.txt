@@ -1,0 +1,18 @@
+Block $0 predecessors []
+[000059ec86e5bd68]          Prologue
+[000059ec86e59ae8] %3     = ReadConstBuffer (sharp_source=false, flatbuf_off_dw=0x0)  #0, #0 (uses: 1)
+[000059ec86e59d10] %4     = ReadConstBuffer (sharp_source=false, flatbuf_off_dw=0x0)  #0, #1 (uses: 1)
+[000059ec86e59f38] %5     = ReadConstBuffer (sharp_source=false, flatbuf_off_dw=0x0)  #0, #2 (uses: 1)
+[000059ec86e5a160] %6     = ReadConstBuffer (sharp_source=false, flatbuf_off_dw=0x0)  #0, #3 (uses: 1)
+[000059ec86e5a388] %7     = BitCastF32U32 %4 (uses: 1)
+[000059ec86e5a668] %8     = BitCastF32U32 %6 (uses: 1)
+[000059ec86e5a948] %9     = BitCastF32U32 %3 (uses: 1)
+[000059ec86e5ae50] %10    = BitCastF32U32 %5 (uses: 1)
+[000059ec86e5b860]          SetAttribute RenderTarget0, %9, #0
+[000059ec86e5b918]          SetAttribute RenderTarget0, %7, #1
+[000059ec86e5b9d0]          SetAttribute RenderTarget0, %10, #2
+[000059ec86e5ba88]          SetAttribute RenderTarget0, %8, #3
+
+Block $1 predecessors [$0]
+[000059ec86e5c498]          Epilogue
+

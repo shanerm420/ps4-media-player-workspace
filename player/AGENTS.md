@@ -1,0 +1,633 @@
+# Ultimate PS4 Media Player — working rules and measured facts
+
+Read this before touching anything. It holds the rules, the conventions, the
+measured facts and the long-form plan, so they do not have to be repeated in
+chat. If something here conflicts with a new instruction, the new instruction
+wins and this file is updated to match.
+
+**Read order:** `python3 tools/session.py start` (the verified state, the gate
+receipts, the one open item) → `docs/PROJECT-MAP.md` (tiers and labels) → `files/STATUS.html` (state in one screen) → `MANIFEST.md` §2
+(where we are) → this file (the rules) → `MANIFEST.md` §9 (the knowledge) →
+`HISTORY.md` (why it happened). Nothing later in that order overrides anything
+earlier.
+
+**`MANIFEST.md` is the spine of the project** and is read first: the main goal
+verbatim, current focus, roadmap with statuses, the dated build log, decisions
+with what was rejected, problems and fixes, environment, resources, the PS4
+knowledge base summary, open questions and the next three steps. This file keeps
+the engineering half — hard rules, workspace and measurement rules, established
+SDL/PS4 facts, build commands, and the full plan text. The two never contradict
+each other; both are updated together.
+
+**§12 is the PS4 development standard, merged 2026-11-24** and applying to every
+job under this project, not only the player: merge rules and priority order,
+the startup checklist, the plan template, the reference-source order, the extra
+protected files, the working method for graphics work, and its conflicts with
+our measured rules (ours kept, listed there). Read it with this file and never
+weaken an existing rule because of it.
+
+## Graphics standard (standing requirement, 2026-11-23; raised 2026-11-30)
+
+From the owner, part of the main goal - `MANIFEST.md` §1 holds the verbatim text.
+In short: every visualizer must look as good as this console can make it (native
+resolution, steady frame rate, bloom, glow, depth, particles, lighting, shaders
+where the hardware carries them), not just Liquid; a lower-resolution or
+lower-frame-rate result is not acceptable where a better method exists.
+
+**The bar is a number now - `docs/AAA-BAR-2026-11-30.md`:** 1080p holding 30 fps
+(33.3 ms), of which the present path spends 21.6-24.5 ms (R5/A7), so everything
+this project draws has **8.8 ms**. That page also names the five production
+gates and the artefact that closes each. Read it before any graphics round.
+
+Engineering consequences:
+
+- The "no shaders" decision in `MANIFEST.md` §5 is **under review**. A GNM
+  session already exists: `src/main.c` loads `libSceGnmDriver.sprx` and calls
+  `sceGnmSubmitDone()`; the toolchain ships `EGL/`/`GLES2/` headers and no
+  GLES/EGL stub library. Do not cite "no shaders" to avoid a GPU path.
+- The eighteen looks live in `rebuild/look.c`. "The visualizers" means all
+  eighteen, and a cost claim comes from `tools/bench-looks` - `make bench-vis`
+  measures the legacy `src/vis_art.c`, which is in no package (R38).
+- Measure before claiming: milliseconds and vsyncs, three runs, drift control.
+- **GPU paths, in order:** the piglet/GLES2 sample (already installed), then
+  `PS4-OpenGNM/opengnm`, then the experiments. Nothing goes into the app until
+  one runs on the console, and no module-loading guesses: read what it says.
+- Technique targets: log-spaced bands, per-band beats (~150 ms refractory,
+  geometric decay), packet interpolation, automatic gain, MilkDrop-style
+  warp-feedback once a GPU path exists.
+- **Check `MANIFEST.md` §9 *Graphics principles* first** - the loop, and every
+  rule with its status. Nothing ruled out there may return without a new reason
+  written beside the old rejection.
+
+## Project skills (added 2026-11-26, extended 2026-11-27)
+
+Thirty-nine playbooks live in `docs/skills/`, in seven segments: **F** Method,
+**B** Platform, **C** Craft, **V** Look, **D** Judgement, **E** Assurance,
+**A** Delivery. A second tier lives in the account, not in this tree:
+`docs/ACCOUNT-SKILLS.md` registers all 34 skills the agent holds, which 19 are
+mirrored here and which 15 exist only there - including the eight that make a
+look, which no playbook in this tree stands in for. `docs/LOOK-BRIEF.md` is the
+hand-off for that job: inputs, the nine look skills in load order, the budget,
+the commands, the stop rule. The register is `docs/SKILLS-COVERAGE.md` - every
+playbook, the load order, the joins written as the defects they prevent, the
+admission test and what was rejected - and the index is `docs/SKILLS-README.md`.
+
+Go there first, then come back here: **they hold the procedures, this file holds
+the law, and where they differ the rules win.** Two rules about the set live
+here because they bind every future round:
+
+- a new playbook must name a failure this project shipped or nearly shipped, and
+  must say when to stop;
+- the claims about the set are checked, not remembered: all 39 carry a *Where this
+  hands off* section, `docs/skills/all-skills.md` is regenerated by `make skills`,
+  and `tools/check-skills.py` fails `make check` when either drifts. The teaching
+  artefact is `docs/TRADE.md` — spine, ten-case museum, exam — and a certificate
+  from it expires (`docs/TRADE.md` §6); the exam is emitted and screened by
+  `make exam` (`tools/exam.py`), which cannot grant a pass on its own;
+- the Method segment is capped at eight, with `task-tiering` above the rest;
+  the cap may move at most once every two rounds, and only for a skill the owner
+  named or a failure the record names.
+
+
+## Reply format and research rules
+
+- Every reply opens with one line: current focus, plan step, what is next.
+- Answer a detail, log it in `MANIFEST.md`, then restate that line.
+- Say plainly what is verified, what is assumed and what is unknown. Never claim
+  something works unless it was run.
+- **Every reply ends with a "Logical next step".** One decision or action, named,
+  together with everything the owner needs to make it: the exact file, package,
+  version, number or choice, what happens on each branch, and what to look at or
+  send back. It is a proposal, not a question — it never asks the owner to guess,
+  to remind us of context, or to re-read an earlier message. If nothing is left
+  to decide, say so and name the step after that. The step also carries its own
+  instructions: the file and MD5 to FTP, the package source to install from, how
+  long to run it, the log path and pull mode, the exact lines to send back — or,
+  for a build step, the command, package name, MD5 and source hash. The owner
+  should never need a follow-up question to act on it.
+- **Fold owner statements in without being asked.** Anything the owner says that
+  bears on the build, on this console, on the toolchain, or on a future project
+  goes into the matching `MANIFEST.md` section on arrival: a fact into §9, a
+  console behaviour into §7, a rejection into §5, a failure into §6, a number into
+  the Graphics principles table with measured / researched-only / assumed attached.
+  Record the date and that the owner stated it. Contradictions keep both readings
+  plus a note on how to test them; never overwrite one silently. Filter by
+  usefulness, not by volume: passing preferences, things already recorded and
+  conversational remarks stay out, because a file full of noise stops being read.
+  If it is unclear whether a statement is durable, record it as
+  `owner-stated, untested` rather than dropping it. The goal is a knowledge base a
+  future app can be built from, not a diary.
+- **Only visual choices are asked (R30).** A question may only be an aesthetic
+  one; every technical question is answered from the manifest instead. When the
+  owner asks to be consulted, state each option with its cost and what it unlocks.
+- **Keep going without asking for a start.** A round that is already written into
+  `MANIFEST.md` §11 is authorized: build it, test it, package it, log it, back it
+  up, and hand over the console steps in the same reply. Do not end a reply
+  waiting for "shall I begin the next round". Stop and ask what the next move is
+  only when the next step genuinely needs the owner — a console run or pulled
+  log, a screen verdict, a choice between measured options, an approval the plan
+  reserves to the owner, or a permission the hard rules gate (delete/move,
+  publishing, an unnamed behavior change, porting a look before the proof of
+  concept is approved). When stopping, name what is needed, why nothing else can
+  proceed, and what each answer unlocks. While moving, every other rule still
+  applies.
+- **The record comes before the repair (owner's correction, 2026-11-27).** A
+  console failure is written into §2, the problem appendix, the ledger and the
+  open question **before** a line of the fix changes. Skills are procedure, not
+  permission; a fix made off the books is an untracked change even if it works.
+- **Look for the existing solution before asking.** Build errors, missing
+  symbols, driver refusals, console behaviour and packages that will not install
+  are almost always somebody else's solved problem: the toolchain's samples,
+  ps4libdoc, the developer wiki and open-source homebrew come first (G12).
+- **Existing work is a starting point, not a tutorial.** Use their answer or
+  approach instead of re-deriving it, name the project in §8, and write it fresh
+  only if nothing licence-clean exists or their solution fails here — recording
+  why. A console run spent rebuilding somebody's working answer is the mistake.
+- **New evidence amends the rule, and the amendment is recorded.** When a
+  measurement, log line or source contradicts a rule, edit the rule itself in
+  the same turn — do not leave the old wording standing and contradict it
+  elsewhere. Each amendment records the date, the wording before, the wording
+  now, and the evidence; the old text moves to a one-line "superseded" note in
+  §6 or the build log. **Stricter is automatic; weaker needs the owner's yes**
+  for anything protecting files, data, legality or build stability. Ambiguous
+  evidence keeps both readings, marked `contested`, with the test that settles
+  it. The register of amendments is `MANIFEST.md` §9.
+- **Reflect on the manifest before every step and check the step against it
+  (R26).** Before any build, run, research task or report line: reread §2/§6/§8/§9
+  and the amendments, name the recorded fact the step tests and what is new.
+  Answer already there: cite it, spend nothing. Step already in the plan: drop it.
+- Research a PS4 question with several phrasings before trusting an answer (plain,
+  technical, tool name, error text, forum style), note where sources disagree,
+  prefer official and recent, and record addresses in `MANIFEST.md` §Resources.
+- If we appear to be repeating ourselves, stop and show the relevant manifest
+  entries rather than re-arguing.
+
+## R31 — this has to be fun for the owner (owner's rule, 2026-11-27)
+
+Written because the owner said, word for word: *"make a rule that says that this
+has to be fun for me and not miserable and a drug out process and that your job
+is to make that happen."* It is a rule, not a preference, and it outranks any
+process rule below it that gets in its way.
+
+- **The owner is the player, not the QA department.** A package leaves with
+  something he can enjoy in one install. "Install this and tell me which of
+  eighteen things is wrong" is a failed round, not a normal step. One console
+  trip per round, and it must answer a question only the console can answer.
+- **I iterate, he judges.** No first draft reaches him. The bar is: I have looked
+  at it, fixed what I could see, and would show it to a friend. Everything that
+  can be checked here - the render at 1920x1080 and 960x540, the frame time, the
+  crash sweep - is checked here, before the package.
+- **Scrap means gone.** When the owner says a thing is scrap, it is removed from
+  the build in that same round. It is never kept "for later", never left behind
+  a flag, never re-presented as fixed when only its wrapper changed.
+- **Repair before addition.** A round that breaks something that used to work is
+  spent fixing that, not on new looks. Nothing new is started while the build is
+  less stable than the last one he ran.
+- **Progress is what he can see.** Lines of code, checks passed and pages of
+  notes are not progress. A round that produces no visible improvement is
+  reported as one.
+- **The stop rule.** More than one console trip, or more than a day, means the
+  scope is wrong: cut it to the one thing that makes him say "that's better".
+- **Same failure twice: the model is wrong, not the fix** - the trip buys evidence, not a build.
+
+## What this is
+
+A native PS4 homebrew media player built with the OpenOrbis toolchain: MP3
+through minimp3 → resampler → 10-band EQ → volume → limiter → `sceAudioOut`,
+video through `libSceAvPlayer`, and a set of music visualizers drawn by our own
+rasterizer. UI and rendering are SDL2 (the znullptr SDL-PS4 port shipped with
+the toolchain). No Sony SDK material of any kind.
+
+- Language and target: C11, `x86_64-pc-freebsd12-elf`, freestanding PIE.
+- UI: `src/ui.c` (chrome, screens, themes, background bake).
+- Visualizers: `src/vis_art.c` (our rasterizer, quality ladder, styles).
+- Audio: `src/audio_core.c`, `eq.c`, `resampler.c`, `mp3_source.c`,
+  `audio_out_orbis.c`, `spectrum.c` (FFT + beat/tempo detector).
+- Video: `src/video_orbis.c`, `src/subtitles.c`.
+- Settings: `src/appcfg.c` → `config.ini`. Logging: `src/applog.c` → `app.log`.
+- Build: `Makefile`; host preview in `preview/`; host tests in `test/`.
+
+Console data path (all of it user data, never touched by the build):
+`/data/ultimate-ps4-media-player/` — `app.log`, `app.old.log`, `config.ini`,
+`shots/` (v111+ BMP captures).
+Probe and test logs go to **`/data/Alpha PS4 test kit/`** from BREW00101 on: the
+app creates the folder and writes `<name>.log` there, one place to pull from.
+
+## Hard rules (never break, never "improve")
+
+1. Never change the kernel version string.
+2. No leaked Sony SDK material, keys or files. OpenOrbis headers and open
+   sources only.
+3. Circle never quits the app. It backs out of a folder, then a screen, then
+   to Home. Quitting is the console's business.
+4. US spelling in code, comments and docs ("color", not "colour").
+5. The app icon, the UI chrome (header, progress bar, button prompts) and the
+   pad scheme stay as they are unless a request names them.
+6. SHARE is never mapped — it is the console's own button.
+7. Labels sit under their emblems.
+8. L2 / R2 page the music list.
+9. Backing out of a folder returns to the artist/album/genre you were in.
+10. Up / down is volume in the full-screen visualizer.
+11. Do not change how any other visualizer looks unless that visualizer is
+    named in the request.
+
+## Delivery rules
+
+- One package per build: `Ultimate-Media-Player-vNNN.pkg`, plus its MD5.
+  No zips, ever.
+- Never upload or publish anywhere without being asked first.
+- Keep the previous package as the rollback.
+- Reports are plain language, no tooling or path narration in chat. Every
+  report ends with a **Workspace** section: files created, changed, moved,
+  deleted (normally zero), build-check result, and anything to confirm.
+
+## Workspace rules
+
+- Never delete without first listing what would go and getting a yes.
+- No `rm -rf`, no wildcards. Remove by exact name, after checking nothing
+  refers to the file.
+- One `_scratch/` directory for harnesses and safety copies. Tell the user
+  before emptying it. No `_new` / `_backup` / `final_FINAL` copies anywhere.
+- Protected — never delete, move, rename or overwrite: `src/`, `third_party/`,
+  `tools/`, `test/`, `preview/`, the `Makefile`, build scripts, generated
+  headers, `README.md` and this file, the shipped package and the rollback,
+  and anything outside the project folder. Edit in place.
+- Outputs go in `files/roundX/` (current naming; older rounds used
+  `files/stageX/`) with the version and topic in the name. A re-render
+  overwrites the same name.
+- After any cleanup or risky change: full console build, preview build, and
+  `make check`.
+- Ask before deleting, moving or renaming anything, and before any behavior
+  change that was not named.
+
+## Measurement rules
+
+- Measure before and after at all three quality steps, three runs each, and
+  say plainly which numbers are PC preview only.
+- PC numbers are a ranking, not a forecast. Console cores run 5-13x slower per core
+  than a desktop's (independent PS4 ports), and every frame waits on the display,
+  so a frame is one vblank plus its own work - 21.6 ms is 1.3 vsyncs, not a multiple (§9). Our host/console
+  ratio was never measured at one step, so no factor is quoted. Report console
+  results (§9) in milliseconds **and** in vsyncs (100.1 ms = 6).
+- No speedup claim without a measurement.
+- Do not make anything more than ~20% slower at the default step without
+  saying why.
+- Every new tweakable goes in `config.ini` with a comment and a default.
+
+## Rules G1–G15 (full text)
+
+Moved here from `MANIFEST.md` §12 on 2026-11-24: rules live here and the manifest cites
+their ids. This file does not exceed 640 lines (G9). Each rule says how it is satisfied
+and what proves it; where a number is needed and none is measured, the rule says so.
+
+**G1 — Memory budget per subsystem, stated in every plan.** A plan is not
+complete until it names a ceiling for each part that allocates: UI and canvas,
+decoder buffers, effects and intermediate targets, and headroom. The ceilings
+must sum to no more than **60% of the direct pool**, so a job cannot pass its
+own test and still starve the next feature. The v118 line
+`video: engine 1 holds 4 blocks / 19.1MB of the 4608MB direct pool` is the
+sensor for the decoder part; effects add their own report. When a subsystem
+reaches its ceiling, log it by name and degrade (drop a target size, skip a
+pass) rather than failing to open the file. Starting split, **assumed, to be
+corrected by measurement**: UI and canvas 25%, decoder 40%, effects 20%,
+headroom 15%. Nothing may quote those four numbers as measured.
+
+**G2 — Crash and hang runbook.** In order, before any investigation: (1) is the
+package still the one you meant — check the MD5; (2) pull the log and read the
+**last** ten lines, not the first — a stage marker with no successor names the
+step that stopped; (3) is it a hang or a crash — a hang keeps the last frame and
+stops logging, a crash ends the log mid-line or leaves `kernel` fault text;
+(4) remove one variable (another file, another look, another quality step) and
+re-run once, not five times; (5) reinstall the previous package to confirm the
+console is still healthy, which separates our fault from the console's; (6) only
+then write the cause into §6. Never debug on the console by repeatedly
+reinstalling: one variable per run, and the log decides.
+
+**G3 — A fixed benchmark, compared rather than re-derived.** One benchmark,
+unchanged between rounds: the host preview `seq` over the named looks at the
+three quality steps, three runs, plus `one-shot.bmp` MD5s for the pixels. Numbers
+and MD5s go in `files/bench/<version>.txt` and a round states the delta against
+the previous file, not against memory. A round that changes rendering without a
+`files/bench` line is not finished. The console remains the decider; the
+benchmark exists so the console run is the only expensive measurement.
+
+**G4 — Input latency, target two frames, not yet measured here.** Poll-to-photon for one
+button is part of any round that touches input: press a button that changes
+something visible, capture at high frame rate or read the log's own frame
+indices, and state the delay in frames. Target: **two frames or fewer** at the
+step the console runs. If a change buys frame time by adding a frame of delay,
+that is a loss and it is logged as one.
+
+**G5 — Thermals and sustained clocks.** Any run longer than five minutes states
+whether the last minute was slower than the first. Compare the first and last
+sixty seconds of frame times from one log; a drop over 5% is recorded as a
+sustained-clock question in §10, not smoothed away. Until a console reading settles
+it, long-run numbers carry their position in the run; the 5% threshold is assumed.
+
+**G6 — `config.ini` migration, never a silent reset.** Renaming or removing a key
+keeps the old name readable as an alias for one version, logs
+`config key renamed <old> -> <new>`, and leaves the owner's value in place. A key
+that is removed is logged as ignored, not dropped without a word. The startup
+line `config loaded … (N keys, M missing, B bad, U unknown)` is the check: `bad`
+and `unknown` rising is a migration bug in our code, not a user error.
+
+**G7 — A clean-room note per borrowed idea.** Whenever a reference shapes
+something, one line goes into §8: the technique, the reference, and what was
+written here independently. Original code is not negotiable (§12 legal), and
+this is the record that proves it was.
+
+**G8 — "Professional" defined so it can be failed, from the v112 and v115 console runs.** At 1080p: a visualizer
+holds **≤ 50 ms (3 vsyncs)** at the step the console actually runs, and draws at
+**no less than 1640x560** for the look box before any step-down — the box size
+the console already uses. Any look that cannot hold both states which one it
+trades and why, in §6. Chrome and menus hold **≤ 33.4 ms (2 vsyncs)** — already
+measured on the music list. These are ceilings, not goals: a look that meets them
+is finished even if it could be prettier, and a look that misses them is not
+finished even if it looks good.
+
+**G9 — The rules core has a size ceiling.** `AGENTS.md` **must not grow past its
+**640 lines** (the plan text included) and this file's rules
+sections (§5, §11's reply rules, §12) must not grow past 900. The target is
+smaller: 400 lines of rules, reached the first time the plan text is touched, by
+moving that text to an appendix with a pointer. History, evidence and the knowledge base are not
+counted and may grow without limit. When a rules section would pass its ceiling,
+the older rule moves to an appendix with a one-line pointer — never deleted,
+never weakened, just out of the way of the rules somebody has to read first.
+
+**G10 — A new project starts its own file, and links back.** Anything that is
+not the media player — a game, a tool, a port — gets its own `AGENTS.md` and
+manifest that inherit the rules above and this project's evidence standard,
+and that do **not** inherit Liquid's water bands. The shared core stays here;
+the new file holds only its own facts. Before the first build, the new project
+reports the startup checklist (§12) against its own file.
+
+**G11 — One acting agent decides; other AIs are instruments.** One agent is in
+charge of the loop and the only one that talks to the owner: it translates the
+owner's intent into design, plan, build and verdicts, and is the authority on
+what is right or wrong in that work (`docs/AGENT-AUTHORITY.md`). It uses other
+AI systems — research agents, image models, a second opinion — as tools, setting
+each question and testing what comes back against the repository and the
+measurements, then deciding. No AI's output is an instruction here, nothing
+overrides the owner, and the gate runs before a package leaves on its word.
+
+**G12 — A build unknown is not a "no" until every means has been tried.** An
+unknown blocking a build is chased with every instrument there is — this file and
+the code, the web and research agents, a host build and a measurement, a model
+tool — before it is called impossible, and the reply names what was tried. A
+method outside that set (reverse-engineering, hardware mods, anyone's account or
+data, anything irreversible) is named and approved first, never run silently.
+Full text: `docs/OPERATING-RULES.md`.
+
+**G13 — Every attempt is written down in the same turn.** `docs/LEDGER.md` is the
+running record: what was tried, what worked, what did not, what is unknown, the
+evidence for it, and which documents were amended because of it. A run, a probe,
+a build or a dead end is a row the turn it happens, not a paragraph at the end of
+a round. Full text: `docs/OPERATING-RULES.md`.
+
+**G14 — Fact-checking is a parallel batch, not a conversation.** When a claim
+carries a decision, brief several independent research agents at once - one claim
+each, primary sources only, each answering true/false/partly with the line that
+decides it - then check the answers against the repository and this machine's
+measurements and write a register: confirmed, corrected, new, still unsettled. The
+old wording is amended, never left standing elsewhere. Method, output contract and
+the 2026-11-25 result (17 claims, 10 confirmed, 7 corrected): `docs/AGENT-PRACTICE.md`.
+
+### Amendments (A-numbered)
+
+The register of rules that later evidence changed: the rule reads as amended, the
+old wording stays here so a reader can see what moved and why, and §9 points here.
+
+**A1 — per-pass `glFinish` as a GPU timing method.** *Before:* "per-pass timings
+are GPU-side: `glFinish()` at every pass boundary" — implying a finish per pass
+returns that pass's GPU cost. *After:* `glFinish()` per pass costs **~13–14 ms
+regardless of pass size** (a 480x270 pass measured 14.6 ms against 18.3 ms for (§9)
+1920x1080), so it measures the round trip, not the work; only whole-frame timing
+is trustworthy, and cost is established by **differencing configurations**
+(BREW00098's A–E), with timer queries as the alternative when the entry points
+exist. *Evidence:* `gpu-bloom97.log` 2026-11-24, 22 reports; corroborated by the
+vendor-neutral rule that per-pass finishes stall both CPU and GPU. *Status:*
+measured on this console; rule R15.
+
+**A2 — `u_blurRadius` typed as a vec4.** *Before:* "`u_blurRadius type=0x8B50`
+(vec4 — an x/y radius pair with room for two more components)". *After:*
+`0x8B50` is **`GL_FLOAT_VEC2`**; it is set with `glUniform2f(p, 1/w, 0)` for the
+horizontal pass and `(0, 1/h)` for the vertical, and a `glUniform4f` is rejected
+with `illegal to set uniform data with different types`, leaving the uniform and
+the kernel at their defaults. *Evidence:* `gpu-bloom97.log` 2026-11-24, the
+`[PIG]E-glUniform4f:8900` line plus `CHK pass-blur glerr=0x0502`; the earlier
+`blur1` and `blur2` figures in that run are void because of it. *Status:*
+measured on this console; rule R16.
+
+**A3 — treating a difference between configs as the cost.** *Before:* "cost is
+established by **differencing configurations** (BREW00098's A–E), with timer
+queries as the alternative when the entry points exist". *After:* differencing
+only sees work larger than the present floor (§9 R20) — `A empty` measured
+8.19 ms and `B scene`, a 1080p ramp plus 2,000 sprites, measured 8.32 ms (§9 R20), which
+is the flip and not the draw (§6). Cost is measured by **repetition slope**: run N
+passes per frame at N = 1, 4, 16, fit the line, and read the slope; the
+intercept is the floor and is reported separately. Differencing stays valid only
+where the work clearly exceeds the floor. *Evidence:* `gpu-bloom98.log`
+2026-11-24: `CONFIG empty frames=120 ms=8.19 fps=122.1` (§9 R20) and
+`CONFIG scene … ms=8.32` (§9 R20), then config C died. *Status:* measured on this console; rule R20.
+
+**A4 — "the type was wrong" read from the console's log.** Superseded by A5; full wording
+in `docs/AMENDMENTS-ARCHIVE.md`. *Status:* measured, then corrected. **A11-A16** (the 2026-11-26 lie audit) live in `docs/FACT-CHECK-2026-11-25.md` round five.
+
+**A5 — setting a uniform on a program that is not bound.** *Before:* A4 said the
+location `glGetUniformLocation` returns "is not usable by its own setters".
+*After:* setters act on the **currently bound** program (ES2 spec) and nothing was
+bound, so every `SET` answered `Invalid program!`; BREW00097-101's "different
+types" was the same mistake (loc 49 on texmap is `u_opacity`, a float). Bind with
+`glUseProgram` first. *Evidence:* `gpu-bloom101.log`, `SET … REFUSED 0x0502` beside
+`[PIG]E-glUniform2f:8372 - Invalid program!`. *Status:* measured; R22; replaces A4.
+
+**G15 — Four quadrants and a checklist before any new kind of job.** Write what is proven, what is known-unknown, what we rely on unverified, and how unknown-unknowns would surface;
+then the checklist of what is missing and the evidence that closes it - worked example, `docs/TOOLCHAIN-CAPABILITY-MAP.md`.
+
+**G16 — A claim names what crossed; a tag names its reason.** Before any status
+sentence, say which boundary the thing crossed and who is on the far side of it.
+The maker's own run is evidence about the maker's machine and nothing else;
+identical repeated runs are **one** observation, not several; a simulation of a
+crossing is not a crossing. Every label, config key, badge and documentation
+claim must name the code path or the source that makes it true, or be removed —
+a tag with no reason is how `SQ SHUFFLE` survived a dozen versions. The three
+verdicts are **verified**, **failed** and **decided** (acted on, not verified,
+still worth shipping: a settle condition, a named settler with standing, and a
+reversible cost). Full text: `docs/skills/crossing-gate.md`.
+
+**G17 — State is verified, not remembered.** `docs/STATE.json` holds the values
+a gate can read (package, MD5, version, build id, register counts, the console
+gap, the open items) and `docs/PROGRESS.md` states the same numbers in prose;
+both are compared against the tree by `tools/session.py check`, which fails on
+any disagreement. Every quoted gate run writes a receipt in `files/gates/` keyed
+by the source hash it ran on, so a green measured before the last edit cannot be
+quoted for this code. First command of a session: `python3 tools/session.py
+start`; `selftest` injects one fault per check and proves each one fires. Full
+text: `docs/WORKING-PROCESS.md` §11.
+
+## Sources rule
+
+When a PS4 function, structure or library is needed and its behavior is not known, do
+not guess. Check in this order: OpenOrbis headers and samples → ps4libdoc → PS4
+Developer Wiki → open-source homebrew using the same library → emulator sources
+(shadPS4, fpPS4) for field order only, every struct carrying a `static_assert` on size and offset. Say which source was used and flag anything unverified.
+
+## OpenOrbis / SDL facts already established
+
+- `sceKernelGetProcessTime()` returns `uint64_t` microseconds from launch, before
+  `SDL_Init`. **A6: `CLOCK_MONOTONIC` is exported and works** (id 4) - our pre-v111
+  `0.000` lines were an unchecked return over a zeroed `timespec`, not a missing
+  clock. The kernel call stays the pick for elapsed µs.
+- The SDL-PS4 software renderer **queues** draw commands; `SDL_RenderFlush` runs them (`SDL_FillRects`, `SDL_BlendFillRects`, `SDL_BlitSurface`, `SDL_BlitScaled`). Source: OpenOrbis/SDL-PS4 `src/render/SDL_render.c`, `src/render/software/SDL_render_sw.c`.
+- **Measured on hardware (v112), and this corrects the line above:** the
+  look's own rasterization lands in `paint` (16-40 ms at step 3), and `flush`
+  has a floor of **21.6-24.5 ms on every screen**, including a music list that (§9)
+  draws almost nothing (`paint=0.9`, `flush=24.3`). **A7: that floor is a vblank
+  wait inside present**, `FLIP_MODE_VSYNC` plus `WaitOnFlip` on the flip equeue -
+  not the 8.29 MB copy (§9): 2.3-3.4 ms of a 21.9 ms frame (§9), the vblank wait is the other ~17, and the queue is drained inside `paint`; a video frame
+  under the canvas raises it to ~29-37 ms, video alone costs 1.4 ms. (§9)
+- **A frame is the sum of its laps**: `frame = paint + flush + present + sim`, median residual
+  0.30 ms, with 173 of 190 windows inside 1 ms and one freeze window at 31.4 ms (§9,
+  round six of the register: the earlier mean figure did not reproduce). `present` is the residual wait to the next vsync, not
+  a fixed cost - frames land on 33.2 / 50.0 / 66.5 ms (§9). At step 3 the cost is **flush**
+  (25.5-42.0 ms, an 8.29 MB (§9) canvas at ~250 MB/s, i.e. per-pixel conversion), not paint
+  (3-34 ms) (§9).
+- The window surface is created as 24-bit **`SDL_PIXELFORMAT_BGR888`**; presenting
+  (`SDL_UpdateWindowSurface` → `PS4_UpdateWindowFramebuffer`) memsets the whole
+  8.3 MB buffer (§9), copies rows at 4 bytes per pixel **from a 3-byte source** (it
+  reads past each row - the port's bug), then flips and waits on the flip equeue.
+  `sceVideoOutWaitVblank` is not used there. Source: `src/video/ps4/SDL_ps4video.c`.
+- **Compatibility is a firmware question, not a model one.** One system image covers
+  launch/Slim/Pro; AvPlayer's 26 exports share NIDs on 5.05/6.72/9.00 (`docs/COMPATIBILITY-LAYERS.md`).
+- **A dlsym handle comes from `sceKernelLoadStartModule` by path**, never a sysmodule
+  id; `src/compat.c` is the one place that resolves by name and falls back.
+- **A package needs three things to start, and the gate now checks the third.**
+  Signing (PAID `0x3800000000000035`, the `--authinfo` blob, `right.sprx`); a
+  `gde` category for anything touching Piglet; and **`sce_module/libc.prx` plus
+  `libSceFios2.prx` inside the package**, or the loader kills the process before
+  `main()` - `CE-34878-0` and an empty log. Copy all three from a package that
+  has launched; BREW00201 v1-v3 each failed one (`APPENDIX-PROBLEMS.md`).
+- **A package is three layers:** PKG -> outer PFS holding only `pfs_image.dat` (PFSC) -> inner PFS at `/app0`; CNT struct 0x5A0 inside a 0x1000 header; read the table at 0x18 and the image at 0x410 - 0x2A80 and 0x80000 are typical, never assumed; 64 KiB blocks, from the superblock; a PS4AL no-data package has no PFS. `docs/RETAIL-PKG-ANATOMY-2026-11-26.md`.
+- The net control device code **0 means wired** on this user's console
+  (observed, not documented — no public source pins the enum). Other values
+  stay unlabeled numbers.
+- The pad opens as a **plain joystick** (6 axes, 20 buttons). Button numbers
+  follow the pad's own report order: 0 Cross, 1 Circle, 2 Square, 3 Triangle,
+  4 L1, 5 R1, 6 L2, 7 R2, 8 SHARE (never mapped), 9 OPTIONS, 10/11 L3 (mute),
+  12 R3 (EQ), 13 touchpad click (screenshot, v111+). Triggers are polled as
+  axes 4 and 5 in `pad_triggers()`. The pad still needs a proper
+  game-controller mapping — open item.
+
+## Build and check
+
+The compiler cache in `$HOME/.cache/ps4-toolchain` can be wiped between
+sessions; `$HOME/openorbis` and `$HOME/hostdeps` survive.
+
+```
+# console (from the project root)
+OO_PS4_TOOLCHAIN=$HOME/openorbis/PS4Toolchain \
+PATH=$HOME/.cache/ps4-toolchain/cc/bin:$PATH \
+make PKG_LD=$HOME/openorbis/ssl11/usr/lib/x86_64-linux-gnu      # pkg+eboot, gated by check-pkg.py
+
+# if the toolchain is gone: sh tools/bootstrap-toolchain.sh  (~2-4 min, micromamba, clang 18)
+
+# preview + tests
+make -C preview build/preview CFLAGS="-O2 -std=c11 -Wall -Wextra"
+make check                                                     # must be ALL TESTS PASSED
+```
+
+Preview run needs
+`LD_LIBRARY_PATH=$HOME/hostdeps/root/usr/lib/x86_64-linux-gnu:$HOME/hostdeps/root/usr/lib/x86_64-linux-gnu/pulseaudio`
+and `SDL_VIDEODRIVER=dummy`. `./build/preview one <mode> [style [w h]]` writes
+`one-shot.bmp`; comparing its MD5 between two builds is how rendering changes
+are proven. `seq <mode> <style> <frames> <path>` runs a screen for a while and
+saves the last frame (the visualizer's spray and glint do not exist on frame
+one). `skin [frames] [switch_at] [path]` times every frame across a skin change.
+
+## Delivery and test loop (FTP only)
+
+The console is a PS4 Pro on firmware 12.52 with GoldHEN v2.4b18.14. Files move by
+FTP and nothing else — confirmed by the owner on 2026-11-23.
+
+1. Build → `IV0000-BREM00001_00-ULTIMATEMEDIA000.pkg` + `eboot.bin`.
+2. Copy it to `files/Ultimate-Media-Player-vNNN.pkg` and `md5sum` it; that copy
+   is the archive and the next rollback.
+3. Upload the same pkg over FTP to **`/data/pkg/`** on the console. GoldHEN's FTP
+   server is port **2121** and must be on in GoldHEN → Server Settings.
+4. On the console: **Package Installer**, package source
+   **Hdd [`hdd:/data/pkg/`]**, pick the new version. FTP does not install
+   anything by itself.
+5. Run it, then pull the evidence back over the same FTP from
+   `/data/ultimate-ps4-media-player/`: `app.log` (and `app.old.log`), `config.ini`,
+   and any BMP in `shots/`.
+6. Read the log here: `long frame` lines, the per-second `paint` / `flush` /
+   `present` split, `quality step` changes, and `worst_paint` when a freeze is
+   suspected. A freeze shows as a high `paint` with `flush` unchanged.
+
+Do not write steps that use a USB stick, `usb:/`, or the 9090 payload server for
+packages. None of them is part of this setup, and a loop nobody can run is
+worse than none.
+
+## Log and ladder facts
+
+- Log line: `[uptime] LEVEL tag message`, schema 2. Per-second summary carries
+  `mode style step canvas file n avg min p95 p99 max over` plus notes
+  (`paint`, `flush`, `pres`, `surface`, `dec_mb`, `bpm`, `level`, `bass`…).
+  `paint` is the UI draw, `flush` is `SDL_RenderFlush` (the real drawing),
+  `pres` the flip wait.
+- Ladder (`src/vis_art.c`): `[quality] max_step=3`, `budget_step1_ms=20`,
+  `budget_ms=33.4` (v132: 56/88 passed 11-18 fps as inside budget), `settle_seconds=5`.
+  **v112 fixed its timing bug:** main hands it the whole frame (`vis_art_frame_ms()`), flush and present included.
+  Confirmed on hardware: `quality step 1 -> 2 (reason: over budget, 84.0 ms >
+  56 ms at 1640x560, style 8 LIQUID)` and `2 -> 3 (89.2 ms > 88 ms, style 9
+  NEON)`, after which the session stayed at step 3. It climbs back only on a
+  remembered cheaper-step cost for the *same* look (`s_q_cost` is cleared on
+  every style change). **v132 fixed the climb:** an unmeasured step is probed, so a Pro finds full resolution for itself (R32).
+- Beat/tempo (`src/spectrum.c`): median of beat intervals, then folded into
+  60–160 BPM. The 160 ceiling replaced 200 after an 88 BPM track read 175.8.
+  If double-time still appears, fold each interval before taking the median.
+
+## Known open problems — **P1**
+
+[`docs/PLAN-AND-OPEN-PROBLEMS.md`](docs/PLAN-AND-OPEN-PROBLEMS.md) under label P1 keeps
+the list verbatim; this file is at its ceiling. Read P1 before performance work: item 1 is
+the frame budget, item 2 the vblank floor, item 10 a withdrawn look judgement.
+
+- **State is generated, and updated per event.** `make status` writes
+  `files/STATUS.html`; it is never hand-edited and `make check` fails when stale.
+  The `MANIFEST.md` §2 block is the one answer to "where are we": edit it with any
+  build, package or log read, history to §4, knowledge to §9, never in the block.
+
+## Plan and state
+
+The round plan is in `docs/PLAN.md`: a work plan, not a rule, overriding nothing.
+State lives in `MANIFEST.md` §2; round history in `ROUND-NOTES.md`.
+
+## Console log facts worth remembering
+
+- Device 0 wired; position/format lines belong to the boot block.
+- Empty audio pulls log `rc=0` and are not decode errors.
+- `long frame` warnings are rate-limited; the same line inside 3 s is counted.
+- A synchronous bake shows as a high `paint` with an unchanged `flush`.
+- v109 evidence: the 467 ms Square-on-Home freeze was `bg_build()` on a theme
+  change, not subtitles; the video had been stopped 7 s earlier.
+- v115 hosts the fix for that: the bake is sliced (`BG_JOB_MS`, 12 ms a frame)
+  and the outgoing skin keeps drawing until the new one is ready. On the host
+  the worst frame of a skin change went 110.9 -> 19.1 ms with identical output. (§9)
+- The console runs **GoldHEN v2.4b18.14** (PS4 Pro, 12.52): FTP 2121, payload
+  server 9090, klog 3232, packages installed from `/data/pkg`. The GitHub
+  release page still lists 2.4b18 and firmware only to 11.00 and is therefore
+  wrong for this machine; the details and the source disagreements are in
+  `MANIFEST.md` §9.
+- **Package builds are not byte-reproducible.** `tools/buildstamp.py` pins the
+  compiler clock, but `create-gp4` stamps `volume_ts` and PkgTool `PUBTOOLINFO`
+  `c_date` from it, so identical source gives a new MD5 (measured v136). The
+  binary carries `BUILD_ID` = `v<version>-<source hash>`; `check-pkg.py` reads it
+  back out of `eboot.bin`. That hash, never the MD5, proves the source.
+
+## GPU path — measured 2026-11-23, still unproven for a look
+
+Piglet works in a `gde` package (BREW00093: 3,300 frames at 119.9 fps (§9) on a
+textured quad - no vsync, no shader work, so **not a budget**); half-float targets
+yes, float targets and framebuffer fetch no, and retail has **no GLSL compiler**.
+Details: `docs/GPU-PIVOT.md`.

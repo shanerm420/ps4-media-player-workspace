@@ -1,0 +1,59 @@
+# aaa-bar-baseline - the most any look may cost, until it is lowered.
+#
+# The ceiling is written in docs/AAA-BAR-2026-11-30.md: 33.3 ms a frame at 1080p
+# (30 fps), of which the present path already spends 21.6-24.5 ms, so the work
+# this project controls has 8.8 ms. Every look below is over it. That is the debt,
+# stated rather than hidden; tools/aaa-bar.py reports it and refuses to let it grow.
+#
+# How a number here may move - the only two ways:
+#   down - a look got faster and the gain is banked in the turn it was measured.
+#   up   - never, unless the round that raises it says in docs/LEDGER.md why.
+# A rise past +20% fails the gate; a fall past -15% fails it until this file is
+# lowered, so no improvement can be quietly forgotten. Every number is scaled
+#
+# by cal_ms - the fixed 640x360 reference workload the harness times before
+# and after the sweep, so a busy host cannot fake a regression.
+# console frame time.
+ceiling_ms=33.4
+cal_ms=11.22
+generated=2026-12-03
+# Provenance, added 2026-11-30 after a second host read -42.6% against this
+# record on unchanged code and the gate could not tell a faster host from a
+# faster build. These three lines do not change what is compared; they say what
+# the comparison is against, so a reader can see when it does not apply.
+host=Intel(R) Xeon(R) E-2388G CPU @ 3.20GHz / Linux 7.0.0-38-generic x86_64
+commit=89b8557a2235c8d0ef3d9f068c537145f1d7a13b
+cc=cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+instrument=files/bench/looks.txt, 1920x1080, fastest of three, sweep in docs/LEDGER.md row 235
+style=0 name="PULSE" ms=106.26
+style=1 name="SPECTRUM" ms=162.76
+style=2 name="RADIAL" ms=109.32
+style=3 name="WAVEFORM" ms=151.46
+style=4 name="MIRROR" ms=390.67
+style=5 name="BLOCKS" ms=146.94
+style=6 name="SCOPE" ms=172.24
+style=7 name="ORBIT" ms=182.19
+style=8 name="LIQUID" ms=139.09
+style=9 name="NEON" ms=146.49
+style=10 name="FLAG" ms=125.43
+style=11 name="DANCE" ms=347.92
+style=12 name="WORM" ms=142.63
+style=13 name="WINDMILL" ms=279.93
+style=14 name="DANCE 2" ms=163.12
+style=15 name="DANCE 3" ms=245.95
+style=16 name="RAVE DJ" ms=688.38
+style=17 name="TESSERACT" ms=256.09
+style=18 name="AURORA" ms=250.86
+style=19 name="RAIN" ms=193.22
+style=20 name="SOLAR" ms=165.91
+style=21 name="CIRCUIT" ms=309.05
+# Instrument: files/bench/looks.txt - the SHIPPING renderer (rebuild/look.c) by
+# tools/bench-looks, 1920x1080, fastest of three. A HOST number about work, not a
+# console frame time.
+# Rebased 2026-12-03: 2026-12-03: the bank held 18 rows for a 22-look set, and its numbers were recorded against earlier code and a different host calibration (MIRROR 188.84 ms at 1080 is below its own 960 cost of 106-110 ms). Re-based on the shipping renderer, 1080p, fastest of three, cal recorded in the file; the 18 looks the old bank budgeted measure +10.3 percent on its own scale (inside the 20 percent band), and the four v203 looks are budgeted for the first time.
+# Rebased 2026-12-03: 2026-12-03 v219: DANCE's exposure pass changed its cost (469.84 -> 499.51 ms at 1080p), so the bank is re-based onto the shipped tree. No other look changed.
+# Rebased 2026-12-03: 2026-12-03 v220: DANCE 2 rebuilt as a machine-dancer room (cost changed), so the bank is re-based onto the shipped tree. No other look changed.
+# Rebased 2026-12-03: 2026-12-03 v221: DANCE 3's stage spill reshaped (cost changed), so the bank is re-based onto the shipped tree. No other look changed.
+# Rebased 2026-12-03: 2026-12-03 v222: TESSERACT gains a tight gaussian core behind the solid (cost changed), so the bank is re-based onto the shipped tree. No other look changed.
+# Rebased 2026-12-03: 2026-12-03 v223: DANCE's beam angles hoisted to per-frame and MIRROR's shared expf (pixel-identical, guards 22/0), so the bank is re-based onto the shipped tree.
+# Rebased 2026-12-03: 2026-12-03 v224: MIRROR's column constants tabulated once a frame (pixel-identical, guards 22/0), so the bank is re-based onto the shipped tree.

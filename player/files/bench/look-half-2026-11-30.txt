@@ -1,0 +1,131 @@
+lookbench rows behind docs/AB-HALF-2026-11-30.md, 2026-11-30
+
+Each number is the minimum of that look's per-round medians, in ms, over
+the rounds named. Builds run interleaved (one round per build, in order),
+never one build to completion and then the other - separately measured
+builds on this machine are too noisy to subtract, which an earlier run
+proved by producing negative post-pass times.
+
+Harness: _scratch/lookbench.c   Pixels: _scratch/lookpx.c
+Compiler: cc -O2 -std=c11 -D_POSIX_C_SOURCE=200809L, plus the flag named.
+
+-- A1  960x540  base vs software half, 6 rounds
+   base 1530.8 ms   half-sw 1663.0 ms
+   half-sw vs base: +8.6%
+
+   look                  base       half-sw
+   PULSE                28.74         34.76
+   SPECTRUM             57.34         59.47
+   RADIAL               83.12         92.54
+   WAVEFORM             40.60         49.04
+   MIRROR               50.46         59.26
+   BLOCKS               33.58         42.04
+   SCOPE                75.59         82.40
+   ORBIT                56.10         59.13
+   LIQUID               48.54         61.39
+   NEON                 45.28         53.01
+   FLAG                 65.61         74.64
+   DANCE               196.56        206.15
+   WORM                143.67        153.40
+   WINDMILL             81.94         90.99
+   DANCE 2              78.43         85.72
+   DANCE 3              83.10         94.09
+   RAVE DJ             297.74        289.09
+   TESSERACT            64.42         75.87
+
+-- A2  1920x1080  base vs software half, 3 rounds
+   base 6667.0 ms   half-sw 6709.2 ms
+   half-sw vs base: +0.6%
+
+   look                  base       half-sw
+   PULSE               115.35        141.81
+   SPECTRUM            233.47        246.84
+   RADIAL              358.63        365.35
+   WAVEFORM            169.77        190.33
+   MIRROR              263.91        231.38
+   BLOCKS              153.21        162.39
+   SCOPE               271.93        281.20
+   ORBIT               236.96        236.80
+   LIQUID              252.89        220.60
+   NEON                228.66        211.67
+   FLAG                274.72        301.88
+   DANCE               744.29        748.14
+   WORM                576.87        629.15
+   WINDMILL            354.02        368.37
+   DANCE 2             377.67        405.94
+   DANCE 3             380.89        362.44
+   RAVE DJ            1331.92       1234.49
+   TESSERACT           341.86        370.46
+
+-- B   960x540  base vs half-sw vs half-hw, 5 rounds
+   base 1415.5 ms   half-sw 1611.6 ms   half-hw 1374.2 ms
+   base +0.0%   half-sw +13.9%   half-hw -2.9%
+
+   look                  base       half-sw       half-hw
+   PULSE                28.60         34.36         30.35
+   SPECTRUM             52.12         59.50         54.80
+   RADIAL               80.93         87.63         78.21
+   WAVEFORM             38.58         45.92         40.79
+   MIRROR               48.95         55.84         50.22
+   BLOCKS               30.99         39.54         34.03
+   SCOPE                62.23         70.03         59.36
+   ORBIT                49.68         56.94         47.48
+   LIQUID               46.81         54.57         48.41
+   NEON                 43.76         51.11         42.45
+   FLAG                 63.62         74.73         61.81
+   DANCE               177.25        182.05        158.28
+   WORM                135.60        143.03        133.89
+   WINDMILL             79.43         87.17         73.83
+   DANCE 2              75.40         82.83         70.09
+   DANCE 3              78.76         96.68         74.11
+   RAVE DJ             259.08        313.94        251.39
+   TESSERACT            63.66         75.75         64.75
+
+-- C   960x540  base vs base(-mf16c) vs half(-mf16c), 6 rounds
+   base 1459.1 ms   base -mf16c 1332.0 ms   half -mf16c 1379.1 ms
+   base +0.0%   base -mf16c -8.7%   half -mf16c -5.5%
+
+   look                  base   base -mf16c   half -mf16c
+   PULSE                27.93         26.57         27.60
+   SPECTRUM             54.19         53.53         53.80
+   RADIAL               84.67         78.99         76.07
+   WAVEFORM             41.62         40.86         40.54
+   MIRROR               50.92         47.81         49.95
+   BLOCKS               31.88         28.95         31.14
+   SCOPE                64.89         57.24         59.46
+   ORBIT                51.13         45.07         47.91
+   LIQUID               48.66         45.93         48.62
+   NEON                 46.97         40.11         42.78
+   FLAG                 66.82         59.04         61.89
+   DANCE               173.87        154.88        160.01
+   WORM                135.36        131.53        136.50
+   WINDMILL             79.30         71.29         74.74
+   DANCE 2              74.79         67.57         71.14
+   DANCE 3              81.40         72.16         75.82
+   RAVE DJ             280.85        248.07        255.16
+   TESSERACT            63.84         62.42         65.97
+
+-- D   960x540  base vs base(-mavx) vs base(-mf16c), 6 rounds
+   base 1470.8 ms   base -mavx 1351.7 ms   base -mf16c 1361.8 ms
+   base +0.0%   base -mavx -8.1%   base -mf16c -7.4%
+
+   look                  base    base -mavx   base -mf16c
+   PULSE                27.82         25.54         26.90
+   SPECTRUM             54.61         52.06         55.61
+   RADIAL               84.61         75.71         80.15
+   WAVEFORM             40.14         38.82         39.39
+   MIRROR               52.57         47.95         48.71
+   BLOCKS               30.86         29.92         29.92
+   SCOPE                63.57         58.86         59.53
+   ORBIT                51.52         45.58         45.03
+   LIQUID               46.63         46.48         46.12
+   NEON                 44.04         40.94         40.66
+   FLAG                 64.02         60.38         60.33
+   DANCE               175.18        160.00        156.14
+   WORM                136.30        142.19        138.32
+   WINDMILL             90.08         74.44         73.90
+   DANCE 2              80.22         69.97         71.99
+   DANCE 3              84.05         72.54         74.79
+   RAVE DJ             280.02        247.77        251.63
+   TESSERACT            64.57         62.50         62.68
+

@@ -1,0 +1,52 @@
+probe-port: started, build v1.12-51ece6b719ea
+probe-port: neo mode 0
+init: sceAudioOutInit rc=0x00000000
+init: GetInitialUser rc=0x80960002 uid=0xFFFFFFFF
+init: GetForegroundUser rc=0x80960002 uid=0xFFFFFFFF
+init: budget avail=0x80E30000 acq=0x80020000
+probe-port: 440=BGM 880=MAIN 660=BGM+lease; game any time; start in 10 s
+countdown: 10
+countdown: 9
+countdown: 8
+countdown: 7
+countdown: 6
+countdown: 5
+countdown: 4
+countdown: 3
+countdown: 2
+countdown: 1
+cycle: 1 of 2 begins
+before: sceAudioOutOpen(port=1 A-bgm, grain=960, rate=48000)
+port: A-bgm rc=-2144993274 handle=-2144993274
+arm: A-bgm SKIPPED - the console refused the port
+before: sceAudioOutOpen(port=0 C-main, grain=960, rate=48000)
+port: C-main rc=-2144993274 handle=-2144993274
+arm: C-main SKIPPED - the console refused the port
+lease: before AcquireBgmCpuBudget (avail=0x80E30000 acq=0x80020000)
+lease: AcquireBgmCpuBudget rc=0x80E30012
+lease: after  (avail=0x80E30000 acq=0x80020000)
+before: sceAudioOutOpen(port=1 B-bgm-lease, grain=960, rate=48000)
+port: B-bgm-lease rc=-2144993274 handle=-2144993274
+arm: B-bgm-lease SKIPPED - the console refused the port
+cycle: 2 of 2 begins
+before: sceAudioOutOpen(port=1 A-bgm, grain=960, rate=48000)
+port: A-bgm rc=-2144993274 handle=-2144993274
+arm: A-bgm SKIPPED - the console refused the port
+before: sceAudioOutOpen(port=0 C-main, grain=960, rate=48000)
+port: C-main rc=-2144993274 handle=-2144993274
+arm: C-main SKIPPED - the console refused the port
+lease: before AcquireBgmCpuBudget (avail=0x80E30000 acq=0x80020000)
+lease: AcquireBgmCpuBudget rc=0x80E30012
+lease: after  (avail=0x80E30000 acq=0x80020000)
+before: sceAudioOutOpen(port=1 B-bgm-lease, grain=960, rate=48000)
+port: B-bgm-lease rc=-2144993274 handle=-2144993274
+arm: B-bgm-lease SKIPPED - the console refused the port
+summary: bgm ports opened=0 main ports opened=0 lease rc=0x80E30012
+before: sceLncUtilInitialize
+launch: Initialize rc=0x00000000
+before: sceLncUtilStartLaunchAppByTitleId("CUSA02012" Media Player)
+launch: StartLaunch CUSA02012 rc=0x80020016 (-2147352554)
+before: sceLncUtilLaunchApp("CUSA02012") - second form
+launch: LaunchApp CUSA02012 rc=0x80020059 (-2147352487)
+launch: done - a non-negative answer means the system accepted it
+probe-port: done

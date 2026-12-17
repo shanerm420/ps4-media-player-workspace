@@ -1,0 +1,52 @@
+# looks.txt - the shipping renderer (rebuild/look.c) via tools/bench-looks
+# host work only: scene + post, no SDL, no flush, no present. A HOST number.
+# fastest of 3 runs, audio input identical to _scratch/lookbench.c
+# generated 2026-12-04T09:09:35Z
+cal canvas=640x360 start=11.26
+style=0 name=PULSE canvas=1920x1080 ms=104.21 spread=104.21/104.36/105.49
+style=1 name=SPECTRUM canvas=1920x1080 ms=160.28 spread=160.28/160.62/161.25
+style=2 name=RADIAL canvas=1920x1080 ms=107.31 spread=107.31/107.34/108.64
+style=3 name=WAVEFORM canvas=1920x1080 ms=149.54 spread=149.54/149.80/150.28
+style=4 name=MIRROR canvas=1920x1080 ms=385.27 spread=385.27/387.03/387.72
+style=5 name=BLOCKS canvas=1920x1080 ms=142.13 spread=142.13/142.26/142.29
+style=6 name=SCOPE canvas=1920x1080 ms=169.08 spread=169.08/169.13/169.29
+style=7 name=ORBIT canvas=1920x1080 ms=177.78 spread=177.78/178.16/178.88
+style=8 name=LIQUID canvas=1920x1080 ms=136.77 spread=136.77/136.84/136.89
+style=9 name=NEON canvas=1920x1080 ms=144.76 spread=144.76/144.77/145.13
+style=10 name=FLAG canvas=1920x1080 ms=123.73 spread=123.73/123.79/123.80
+style=11 name=DANCE canvas=1920x1080 ms=348.47 spread=348.47/350.47/352.40
+style=12 name=WORM canvas=1920x1080 ms=141.09 spread=141.09/141.11/141.23
+style=13 name=WINDMILL canvas=1920x1080 ms=277.47 spread=277.47/277.98/279.36
+style=14 name=DANCE 2 canvas=1920x1080 ms=160.74 spread=160.74/161.01/162.08
+style=15 name=DANCE 3 canvas=1920x1080 ms=243.08 spread=243.08/243.17/243.74
+style=16 name=RAVE DJ canvas=1920x1080 ms=435.83 spread=435.83/436.33/436.41
+style=17 name=TESSERACT canvas=1920x1080 ms=235.89 spread=235.89/236.03/236.05
+style=18 name=AURORA canvas=1920x1080 ms=250.06 spread=250.06/250.10/250.91
+style=19 name=RAIN canvas=1920x1080 ms=191.21 spread=191.21/191.79/191.85
+style=20 name=SOLAR canvas=1920x1080 ms=161.92 spread=161.92/162.14/162.49
+style=21 name=CIRCUIT canvas=1920x1080 ms=307.00 spread=307.00/307.36/307.37
+cal canvas=640x360 end=11.25
+cal canvas=640x360 start=11.22
+style=0 name=PULSE canvas=960x540 ms=25.36 spread=25.36/25.39/25.52
+style=1 name=SPECTRUM canvas=960x540 ms=39.29 spread=39.29/39.32/39.48
+style=2 name=RADIAL canvas=960x540 ms=26.23 spread=26.23/26.23/26.32
+style=3 name=WAVEFORM canvas=960x540 ms=36.77 spread=36.77/36.81/36.93
+style=4 name=MIRROR canvas=960x540 ms=96.16 spread=96.16/96.40/96.48
+style=5 name=BLOCKS canvas=960x540 ms=35.72 spread=35.72/35.91/36.02
+style=6 name=SCOPE canvas=960x540 ms=42.62 spread=42.62/42.71/42.72
+style=7 name=ORBIT canvas=960x540 ms=43.92 spread=43.92/43.99/44.05
+style=8 name=LIQUID canvas=960x540 ms=33.88 spread=33.88/34.05/34.11
+style=9 name=NEON canvas=960x540 ms=36.22 spread=36.22/36.24/36.25
+style=10 name=FLAG canvas=960x540 ms=30.83 spread=30.83/30.90/31.11
+style=11 name=DANCE canvas=960x540 ms=88.17 spread=88.17/88.92/90.07
+style=12 name=WORM canvas=960x540 ms=35.07 spread=35.07/35.10/35.18
+style=13 name=WINDMILL canvas=960x540 ms=68.79 spread=68.79/68.88/69.28
+style=14 name=DANCE 2 canvas=960x540 ms=39.93 spread=39.93/39.97/39.99
+style=15 name=DANCE 3 canvas=960x540 ms=60.73 spread=60.73/60.73/60.95
+style=16 name=RAVE DJ canvas=960x540 ms=108.49 spread=108.49/108.55/109.36
+style=17 name=TESSERACT canvas=960x540 ms=54.92 spread=54.92/55.00/55.37
+style=18 name=AURORA canvas=960x540 ms=61.87 spread=61.87/62.06/62.11
+style=19 name=RAIN canvas=960x540 ms=47.88 spread=47.88/47.95/48.04
+style=20 name=SOLAR canvas=960x540 ms=40.02 spread=40.02/40.06/40.09
+style=21 name=CIRCUIT canvas=960x540 ms=77.31 spread=77.31/77.57/77.58
+cal canvas=640x360 end=11.21

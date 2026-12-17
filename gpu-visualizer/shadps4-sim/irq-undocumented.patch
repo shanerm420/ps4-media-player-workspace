@@ -1,0 +1,32 @@
+diff --git a/src/video_core/amdgpu/pm4_cmds.h b/src/video_core/amdgpu/pm4_cmds.h
+index 7d88523..202f4be 100644
+--- a/src/video_core/amdgpu/pm4_cmds.h
++++ b/src/video_core/amdgpu/pm4_cmds.h
+@@ -336,7 +336,7 @@ enum class InterruptSelect : u32 {
+     None = 0,
+     IrqOnly = 1,
+     IrqWhenWriteConfirm = 2,
+-    DataAfterWriteConfirm = 3,
++    IrqUndocumented = 3,
+ };
+ 
+ static u64 GetGpuClock64() {
+@@ -983,15 +983,15 @@ struct PM4CmdReleaseMem {
+         }
+ 
+         switch (int_sel.Value()) {
+-        case InterruptSelect::None:
+-            [[fallthrough]];
+-        case InterruptSelect::DataAfterWriteConfirm: {
++        case InterruptSelect::None: {
+             // No interrupt
+             break;
+         }
+         case InterruptSelect::IrqOnly:
+             ASSERT(data_sel == DataSelect::None);
+             [[fallthrough]];
++        case InterruptSelect::IrqUndocumented:
++            [[fallthrough]];
+         case InterruptSelect::IrqWhenWriteConfirm: {
+             signal_irq();
+             break;

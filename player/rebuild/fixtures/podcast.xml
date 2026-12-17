@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+<channel><title>NPR News Now</title>
+<item><title>The latest news in five minutes</title><pubDate>Sat, 29 Nov 2026 05:00:00 -0500</pubDate>
+<enclosure url="https://dts.podtrac.com/redirect.mp3/play.podtrac.com/npr-500005/edge1.pod.npr.org/nprnews.mp3" type="audio/mpeg" length="5234567"/></item>
+<item><title>Tom &amp; Jerry&#39;s morning briefing</title><pubDate>Sat, 29 Nov 2026 04:00:00 -0500</pubDate>
+<enclosure url="https://example.test/ep2.mp3" type="audio/mpeg" length="4834567"/></item>
+<item><title>No media this week</title><pubDate>Sat, 29 Nov 2026 03:00:00 -0500</pubDate></item>
+</channel></rss>

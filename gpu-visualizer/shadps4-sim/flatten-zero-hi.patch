@@ -1,0 +1,19 @@
+diff --git a/src/shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp b/src/shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp
+index 67d361a..82c47a2 100644
+--- a/src/shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp
++++ b/src/shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp
+@@ -830,7 +830,13 @@ void FlattenExtendedUserdataPass(IR::Program& program) {
+             continue;
+         }
+         ASSERT_MSG(IsReadConstSource(base->Arg(0)), "ReadConst base low not from constant memory");
+-        ASSERT_MSG(IsReadConstSource(base->Arg(1)), "ReadConst base high not from constant memory");
++        // A zero high word is a valid base too: shaders built with a 32-bit
++        // constant address (e.g. psbc, address32_hi = 0) write s_mov_b32 hi, 0
++        // and the walker reads the whole 64-bit pointer from the root user
++        // data slot, whose high word is zero as well.
++        const auto base_hi = base->Arg(1);
++        ASSERT_MSG((base_hi.IsImmediate() && base_hi.U32() == 0) || IsReadConstSource(base_hi),
++                   "ReadConst base high not from constant memory");
+ 
+         IR::Inst* ptr_lo = base->Arg(0).Inst();
+         ptr_lo = pass_info.DeduplicateInstruction(ptr_lo);

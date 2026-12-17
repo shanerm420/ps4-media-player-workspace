@@ -1,0 +1,735 @@
+Block $0 predecessors []
+[000059ec86e79938] %2     = UndefU32 (uses: 2)
+[000059ec86e79378]          Prologue
+[000059ec86e79430]          SetExec #true
+[000059ec86e794e8] %3     = GetUserData SGPR0 (uses: 1)
+[000059ec86e795a0]          SetScalarRegister SGPR0, %3
+[000059ec86e79658] %4     = GetUserData SGPR1 (uses: 1)
+[000059ec86e79710]          SetScalarRegister SGPR1, %4
+[000059ec86e797c8] %5     = GetUserData SGPR2 (uses: 2)
+[000059ec86e79880]          SetScalarRegister SGPR2, %5
+[000059ec86e58b18]          Void
+[000059ec86e58bd0]          SetScalarRegister SGPR0, %2
+[000059ec86e58c88]          SetScalarRegister SGPR3, #0
+[000059ec86e58d40]          Void
+[000059ec86e58df8]          Void
+[000059ec86e58eb0] %6     = CompositeConstructU32x2 %5, #0 (uses: 4)
+[000059ec86e58f68]          Void
+[000059ec86e59020] %7     = ReadConst (flags=0x10)  %6, #0 (uses: 3)
+[000059ec86e590d8]          SetScalarRegister SGPR4, %7
+[000059ec86e59190]          Void
+[000059ec86e59248] %8     = ReadConst (flags=0x11)  %6, #1 (uses: 3)
+[000059ec86e59300]          SetScalarRegister SGPR5, %8
+[000059ec86e593b8]          Void
+[000059ec86e59470] %9     = ReadConst (flags=0x12)  %6, #2 (uses: 3)
+[000059ec86e59528]          SetScalarRegister SGPR6, %9
+[000059ec86e595e0]          Void
+[000059ec86e59698] %10    = ReadConst (flags=0x13)  %6, #3 (uses: 3)
+[000059ec86e59750]          SetScalarRegister SGPR7, %10
+[000059ec86e59808]          Void
+[000059ec86e598c0]          Void
+[000059ec86e59978]          Void
+[000059ec86e59a30]          Void
+[000059ec86e59ae8] %11    = CompositeConstructU32x4 %7, %8, %9, %10 (uses: 0)
+[000059ec86e59ba0]          Void
+[000059ec86e59c58] %12    = ReadConstBuffer (sharp_source=false, flatbuf_off_dw=0x0)  #0, #28 (uses: 2)
+[000059ec86e59d10]          SetScalarRegister SGPR1, %12
+[000059ec86e59dc8]          Void
+[000059ec86e59e80]          Void
+[000059ec86e59f38]          Void
+[000059ec86e59ff0]          Void
+[000059ec86e5a0a8] %13    = CompositeConstructU32x4 %7, %8, %9, %10 (uses: 0)
+[000059ec86e5a160]          Void
+[000059ec86e5a218] %14    = ReadConstBuffer (sharp_source=false, flatbuf_off_dw=0x0)  #0, #24 (uses: 2)
+[000059ec86e5a2d0]          SetScalarRegister SGPR4, %14
+[000059ec86e5a388]          Void
+[000059ec86e5a440] %15    = ReadConstBuffer (sharp_source=false, flatbuf_off_dw=0x0)  #0, #25 (uses: 2)
+[000059ec86e5a4f8]          SetScalarRegister SGPR5, %15
+[000059ec86e5a5b0]          Void
+[000059ec86e5a668] %16    = ReadConstBuffer (sharp_source=false, flatbuf_off_dw=0x0)  #0, #26 (uses: 2)
+[000059ec86e5a720]          SetScalarRegister SGPR6, %16
+[000059ec86e5a7d8]          Void
+[000059ec86e5a890] %17    = ReadConstBuffer (sharp_source=false, flatbuf_off_dw=0x0)  #0, #27 (uses: 2)
+[000059ec86e5a948]          SetScalarRegister SGPR7, %17
+[000059ec86e5aa00]          SetScalarRegister SGPR2, #1566444395
+[000059ec86e5aab8]          Void
+[000059ec86e5ab70]          SetVectorRegister VGPR4, #1048576000
+[000059ec86e5ac28]          Void
+[000059ec86e5ace0]          SetVectorRegister VGPR5, #3217625051
+[000059ec86e5ad98]          Void
+[000059ec86e5ae50]          SetScalarRegister SGPR3, #2147483647
+[000059ec86e5af08]          Void
+[000059ec86e5afc0]          SetVectorRegister VGPR6, #1086324736
+[000059ec86e5b078]          Void
+[000059ec86e5b130]          SetM0 %2
+[000059ec86e5b1e8]          SetScalarRegister SGPR8, #1042479491
+[000059ec86e5b2a0]          Void
+[000059ec86e5b358]          SetVectorRegister VGPR7, #1069547520
+[000059ec86e5b410]          Void
+[000059ec86e5b4c8]          SetVectorRegister VGPR8, #1045220557
+[000059ec86e5b580]          SetScalarRegister SGPR9, #3201092813
+[000059ec86e5b638]          SetScalarRegister SGPR10, #1092616193
+[000059ec86e5b6f0] %18    = GetAttribute Param0, #0, #0 (uses: 2)
+[000059ec86e5b7a8] %19    = BitCastU32F32 %18 (uses: 1)
+[000059ec86e5b860]          SetVectorRegister VGPR2, %19
+[000059ec86e5b918] %20    = GetAttribute Param0, #1, #0 (uses: 2)
+[000059ec86e5b9d0] %21    = BitCastU32F32 %20 (uses: 1)
+[000059ec86e5ba88]          SetVectorRegister VGPR0, %21
+[000059ec86e5bb40]          Void
+[000059ec86e5bbf8]          Void
+[000059ec86e5bcb0] %22    = FPAdd32 #-0.5, %18 (uses: 2)
+[000059ec86e5bd68] %23    = BitCastU32F32 %22 (uses: 1)
+[000059ec86e5be20]          SetVectorRegister VGPR2, %23
+[000059ec86e5bed8]          Void
+[000059ec86e5bf90]          Void
+[000059ec86e5c048] %24    = FPAdd32 #-0.5, %20 (uses: 7)
+[000059ec86e5c100] %25    = BitCastU32F32 %24 (uses: 1)
+[000059ec86e5c1b8]          SetVectorRegister VGPR0, %25
+[000059ec86e5c270]          Void
+[000059ec86e5c328] %26    = BitCastF32U32 %12 (uses: 1)
+[000059ec86e5c3e0]          Void
+[000059ec86e5c498]          Void
+[000059ec86e5c550] %27    = FPMul32 %26, %22 (uses: 7)
+[000059ec86e5c608] %28    = BitCastU32F32 %27 (uses: 1)
+[000059ec86e5c6c0]          SetVectorRegister VGPR2, %28
+[000059ec86e5c778]          Void
+[000059ec86e5c830]          Void
+[000059ec86e5c8e8]          Void
+[000059ec86e5c9a0]          Void
+[000059ec86e5ca58] %29    = FPMul32 %24, %24 (uses: 2)
+[000059ec86e5cb10] %30    = BitCastU32F32 %29 (uses: 1)
+[000059ec86e5cbc8]          SetVectorRegister VGPR3, %30
+[000059ec86e5cc80]          Void
+[000059ec86e5cd38]          Void
+[000059ec86e5cdf0]          Void
+[000059ec86e5cea8]          Void
+[000059ec86e5cf60] %31    = FPMul32 %27, %27 (uses: 2)
+[000059ec86e5d018] %32    = BitCastU32F32 %31 (uses: 1)
+[000059ec86e5d0d0]          SetVectorRegister VGPR9, %32
+[000059ec86e5d188]          Void
+[000059ec86e5d240]          Void
+[000059ec86e5d2f8] %33    = FPOrdGreaterThanEqual32 #0, %27 (uses: 4)
+[000059ec86e5d3b0] %34    = Ballot %33 (uses: 1)
+[000059ec86e5d468] %35    = UnpackUint2x32 %34 (uses: 2)
+[000059ec86e5d520] %36    = CompositeExtractU32x2 %35, #0 (uses: 1)
+[000059ec86e5d5d8] %37    = CompositeExtractU32x2 %35, #1 (uses: 1)
+[000059ec86e5d690]          SetVccLo %36
+[000059ec86e5d748]          SetVccHi %37
+[000059ec86e5d800]          Void
+[000059ec86e5d8b8]          Void
+[000059ec86e5d970]          Void
+[000059ec86e5da28]          Void
+[000059ec86e5dae0] %38    = FPAdd32 %31, %29 (uses: 2)
+[000059ec86e5db98] %39    = BitCastU32F32 %38 (uses: 1)
+[000059ec86e5dc50]          SetVectorRegister VGPR9, %39
+[000059ec86e5dd08]          Void
+[000059ec86e5ddc0]          Void
+[000059ec86e5de78]          Void
+[000059ec86e5df30]          Void
+[000059ec86e5dfe8]          Void
+[000059ec86e5e0a0]          Void
+[000059ec86e5e158]          Void
+[000059ec86e5e210] %40    = FPAbs32 %27 (uses: 1)
+[000059ec86e5e2c8]          Void
+[000059ec86e5e380]          Void
+[000059ec86e5e438] %41    = SelectF32 %33, %40, %24 (uses: 2)
+[000059ec86e5e4f0] %42    = BitCastU32F32 %41 (uses: 1)
+[000059ec86e5e5a8]          SetVectorRegister VGPR10, %42
+[000059ec86e5e660]          Void
+[000059ec86e5e718]          Void
+[000059ec86e5e7d0]          Void
+[000059ec86e5e888]          Void
+[000059ec86e5e940]          Void
+[000059ec86e5e9f8]          Void
+[000059ec86e5eab0]          Void
+[000059ec86e5eb68]          Void
+[000059ec86e5ec20]          Void
+[000059ec86e5ecd8] %43    = FPAbs32 %27 (uses: 1)
+[000059ec86e5ed90] %44    = SelectF32 %33, %24, %43 (uses: 3)
+[000059ec86e5ee48] %45    = BitCastU32F32 %44 (uses: 1)
+[000059ec86e5ef00]          SetVectorRegister VGPR11, %45
+[000059ec86e5efb8]          Void
+[000059ec86e5f070]          Void
+[000059ec86e5f128]          Void
+[000059ec86e5f1e0]          Void
+[000059ec86e5f298] %46    = FPAbs32 %44 (uses: 1)
+[000059ec86e5f350] %47    = FPOrdLessThanEqual32 #1e+18, %46 (uses: 2)
+[000059ec86e5f408] %48    = Ballot %47 (uses: 1)
+[000059ec86e5f4c0] %49    = UnpackUint2x32 %48 (uses: 2)
+[000059ec86e5f578] %50    = CompositeExtractU32x2 %49, #0 (uses: 1)
+[000059ec86e5f630] %51    = CompositeExtractU32x2 %49, #1 (uses: 1)
+[000059ec86e5f6e8]          SetScalarRegister SGPR1, %51
+[000059ec86e5f7a0]          SetScalarRegister SGPR0, %50
+[000059ec86e5f858]          Void
+[000059ec86e5f910]          Void
+[000059ec86e5f9c8]          Void
+[000059ec86e5fa80]          Void
+[000059ec86e5fb38]          Void
+[000059ec86e5fbf0]          Void
+[000059ec86e5fca8]          Void
+[000059ec86e5fd60] %52    = SelectF32 %47, #0.25, #1 (uses: 3)
+[000059ec86e5fe18] %53    = BitCastU32F32 %52 (uses: 1)
+[000059ec86e5fed0]          SetVectorRegister VGPR4, %53
+[000059ec86e5ff88]          Void
+[000059ec86e60040]          Void
+[000059ec86e600f8] %54    = FPAbs32 %27 (uses: 1)
+[000059ec86e601b0]          Void
+[000059ec86e60268]          Void
+[000059ec86e60320] %55    = FPAbs32 %24 (uses: 1)
+[000059ec86e603d8] %56    = FPOrdEqual32 %54, %55 (uses: 2)
+[000059ec86e60490] %57    = Ballot %56 (uses: 1)
+[000059ec86e60548] %58    = UnpackUint2x32 %57 (uses: 2)
+[000059ec86e60600] %59    = CompositeExtractU32x2 %58, #0 (uses: 1)
+[000059ec86e606b8] %60    = CompositeExtractU32x2 %58, #1 (uses: 1)
+[000059ec86e60770]          SetScalarRegister SGPR1, %60
+[000059ec86e60828]          SetScalarRegister SGPR0, %59
+[000059ec86e608e0]          Void
+[000059ec86e60998]          Void
+[000059ec86e60a50]          Void
+[000059ec86e60b08]          Void
+[000059ec86e60bc0] %61    = FPMul32 %41, %52 (uses: 2)
+[000059ec86e60c78] %62    = BitCastU32F32 %61 (uses: 1)
+[000059ec86e60d30]          SetVectorRegister VGPR10, %62
+[000059ec86e60de8]          Void
+[000059ec86e60ea0]          Void
+[000059ec86e60f58]          Void
+[000059ec86e61010]          Void
+[000059ec86e610c8] %63    = FPMul32 %44, %52 (uses: 2)
+[000059ec86e61180] %64    = BitCastU32F32 %63 (uses: 1)
+[000059ec86e61238]          SetVectorRegister VGPR11, %64
+[000059ec86e612f0]          Void
+[000059ec86e613a8]          Void
+[000059ec86e61460] %65    = FPRecip32 %63 (uses: 3)
+[000059ec86e61518] %66    = BitCastU32F32 %65 (uses: 1)
+[000059ec86e615d0]          SetVectorRegister VGPR11, %66
+[000059ec86e61688]          Void
+[000059ec86e61740]          Void
+[000059ec86e617f8] %67    = FPAbs32 %61 (uses: 1)
+[000059ec86e618b0]          Void
+[000059ec86e61968]          Void
+[000059ec86e61a20] %68    = FPAbs32 %65 (uses: 1)
+[000059ec86e61ad8] %69    = FPMul32 %67, %68 (uses: 2)
+[000059ec86e61b90] %70    = BitCastU32F32 %69 (uses: 1)
+[000059ec86e61c48]          SetVectorRegister VGPR10, %70
+[000059ec86e61d00]          Void
+[000059ec86e61db8]          Void
+[000059ec86e61e70]          Void
+[000059ec86e61f28]          Void
+[000059ec86e61fe0]          Void
+[000059ec86e62098]          Void
+[000059ec86e62150]          Void
+[000059ec86e62208] %71    = SelectF32 %56, #1, %69 (uses: 4)
+[000059ec86e622c0] %72    = BitCastU32F32 %71 (uses: 2)
+[000059ec86e62378]          SetVectorRegister VGPR10, %72
+[000059ec86e62430]          Void
+[000059ec86e624e8]          Void
+[000059ec86e625a0] %73    = FPRecip32 %71 (uses: 2)
+[000059ec86e62658] %74    = BitCastU32F32 %73 (uses: 1)
+[000059ec86e62710]          SetVectorRegister VGPR12, %74
+[000059ec86e627c8]          Void
+[000059ec86e62880]          Void
+[000059ec86e62938] %75    = FPOrdGreaterThanEqual32 #1, %71 (uses: 3)
+[000059ec86e629f0] %76    = Ballot %75 (uses: 1)
+[000059ec86e62aa8] %77    = UnpackUint2x32 %76 (uses: 2)
+[000059ec86e62b60] %78    = CompositeExtractU32x2 %77, #0 (uses: 1)
+[000059ec86e62c18] %79    = CompositeExtractU32x2 %77, #1 (uses: 1)
+[000059ec86e62cd0]          SetScalarRegister SGPR1, %79
+[000059ec86e62d88]          SetScalarRegister SGPR0, %78
+[000059ec86e62e40]          Void
+[000059ec86e62ef8]          Void
+[000059ec86e62fb0]          Void
+[000059ec86e63068]          Void
+[000059ec86e63120]          Void
+[000059ec86e631d8]          Void
+[000059ec86e63290]          Void
+[000059ec86e63348] %80    = SelectF32 %75, #0, #-1.5707964 (uses: 2)
+[000059ec86e63400] %81    = BitCastU32F32 %80 (uses: 1)
+[000059ec86e634b8]          SetVectorRegister VGPR5, %81
+[000059ec86e63570]          Void
+[000059ec86e63628]          Void
+[000059ec86e636e0]          Void
+[000059ec86e63798]          Void
+[000059ec86e63850]          Void
+[000059ec86e63908] %82    = SelectF32 %33, #1, #0 (uses: 2)
+[000059ec86e639c0] %83    = BitCastU32F32 %82 (uses: 1)
+[000059ec86e63a78]          SetVectorRegister VGPR15, %83
+[000059ec86e63b30]          Void
+[000059ec86e63be8]          Void
+[000059ec86e63ca0]          Void
+[000059ec86e63d58]          Void
+[000059ec86e63e10]          Void
+[000059ec86e63ec8]          Void
+[000059ec86e63f80]          Void
+[000059ec86e64038]          Void
+[000059ec86e640f0]          Void
+[000059ec86e641a8] %84    = SelectF32 %75, %71, %73 (uses: 4)
+[000059ec86e64260] %85    = BitCastU32F32 %84 (uses: 1)
+[000059ec86e64318]          SetVectorRegister VGPR12, %85
+[000059ec86e643d0]          Void
+[000059ec86e64488]          Void
+[000059ec86e64540] %86    = FPMul32 #1.5707964, %82 (uses: 2)
+[000059ec86e645f8] %87    = BitCastU32F32 %86 (uses: 1)
+[000059ec86e646b0]          SetVectorRegister VGPR15, %87
+[000059ec86e64768]          Void
+[000059ec86e64820]          Void
+[000059ec86e648d8]          Void
+[000059ec86e64990]          Void
+[000059ec86e64a48] %88    = FPMul32 %84, %84 (uses: 6)
+[000059ec86e64b00] %89    = BitCastU32F32 %88 (uses: 1)
+[000059ec86e64bb8]          SetVectorRegister VGPR13, %89
+[000059ec86e64c70]          Void
+[000059ec86e64d28]          Void
+[000059ec86e64de0]          Void
+[000059ec86e64e98]          Void
+[000059ec86e64f50] %90    = FPMin32 %24, %65 (uses: 2)
+[000059ec86e65008] %91    = BitCastU32F32 %90 (uses: 1)
+[000059ec86e650c0]          SetVectorRegister VGPR0, %91
+[000059ec86e65178]          Void
+[000059ec86e65230]          Void
+[000059ec86e652e8] %92    = FPMul32 #-0.0121323215, %88 (uses: 2)
+[000059ec86e653a0] %93    = BitCastU32F32 %92 (uses: 1)
+[000059ec86e65458]          SetVectorRegister VGPR14, %93
+[000059ec86e65510]          Void
+[000059ec86e655c8]          Void
+[000059ec86e65680] %94    = FPOrdGreaterThan32 #0, %90 (uses: 2)
+[000059ec86e65738] %95    = Ballot %94 (uses: 1)
+[000059ec86e657f0] %96    = UnpackUint2x32 %95 (uses: 2)
+[000059ec86e658a8] %97    = CompositeExtractU32x2 %96, #0 (uses: 1)
+[000059ec86e65960] %98    = CompositeExtractU32x2 %96, #1 (uses: 1)
+[000059ec86e65a18]          SetVccLo %97
+[000059ec86e65ad0]          SetVccHi %98
+[000059ec86e65b88]          Void
+[000059ec86e65c40]          Void
+[000059ec86e65cf8] %99    = FPSqrt %38 (uses: 3)
+[000059ec86e65db0] %100   = BitCastU32F32 %99 (uses: 1)
+[000059ec86e65e68]          SetVectorRegister VGPR9, %100
+[000059ec86e65f20]          Void
+[000059ec86e65fd8] %101   = BitCastF32U32 %16 (uses: 1)
+[000059ec86e66090]          Void
+[000059ec86e66148]          Void
+[000059ec86e66200] %102   = FPMul32 %101, #6 (uses: 2)
+[000059ec86e662b8] %103   = BitCastU32F32 %102 (uses: 1)
+[000059ec86e66370]          SetVectorRegister VGPR6, %103
+[000059ec86e66428]          Void
+[000059ec86e664e0]          Void
+[000059ec86e66598] %104   = FPAdd32 #0.053681377, %92 (uses: 2)
+[000059ec86e66650] %105   = BitCastU32F32 %104 (uses: 1)
+[000059ec86e66708]          SetVectorRegister VGPR14, %105
+[000059ec86e667c0]          Void
+[000059ec86e66878]          Void
+[000059ec86e66930] %106   = FPFloor32 %102 (uses: 2)
+[000059ec86e669e8] %107   = BitCastU32F32 %106 (uses: 1)
+[000059ec86e66aa0]          SetVectorRegister VGPR6, %107
+[000059ec86e66b58]          Void
+[000059ec86e66c10]          Void
+[000059ec86e66cc8]          Void
+[000059ec86e66d80]          Void
+[000059ec86e66e38] %108   = FPMul32 %104, %88 (uses: 2)
+[000059ec86e66ef0] %109   = BitCastU32F32 %108 (uses: 1)
+[000059ec86e66fa8]          SetVectorRegister VGPR14, %109
+[000059ec86e67060]          Void
+[000059ec86e67118]          Void
+[000059ec86e671d0] %110   = FPAdd32 #6, %106 (uses: 2)
+[000059ec86e67288] %111   = BitCastU32F32 %110 (uses: 1)
+[000059ec86e67340]          SetVectorRegister VGPR6, %111
+[000059ec86e673f8]          Void
+[000059ec86e674b0]          Void
+[000059ec86e67568] %112   = FPAdd32 #-0.11735032, %108 (uses: 2)
+[000059ec86e67620] %113   = BitCastU32F32 %112 (uses: 1)
+[000059ec86e676d8]          SetVectorRegister VGPR14, %113
+[000059ec86e67790]          Void
+[000059ec86e67848]          Void
+[000059ec86e67900] %114   = FPRecip32 %110 (uses: 3)
+[000059ec86e679b8] %115   = BitCastU32F32 %114 (uses: 1)
+[000059ec86e67a70]          SetVectorRegister VGPR6, %115
+[000059ec86e67b28]          Void
+[000059ec86e67be0] %116   = BitCastF32U32 %14 (uses: 2)
+[000059ec86e67c98] %117   = FPMul32 %116, #2 (uses: 2)
+[000059ec86e67d50] %118   = BitCastU32F32 %117 (uses: 1)
+[000059ec86e67e08]          SetVectorRegister VGPR18, %118
+[000059ec86e67ec0]          Void
+[000059ec86e67f78]          Void
+[000059ec86e68030]          Void
+[000059ec86e680e8]          Void
+[000059ec86e681a0] %119   = FPMul32 %112, %88 (uses: 2)
+[000059ec86e68258] %120   = BitCastU32F32 %119 (uses: 1)
+[000059ec86e68310]          SetVectorRegister VGPR14, %120
+[000059ec86e683c8]          Void
+[000059ec86e68480]          Void
+[000059ec86e68538]          Void
+[000059ec86e685f0]          Void
+[000059ec86e686a8] %121   = FPMul32 %116, #1.5 (uses: 2)
+[000059ec86e68760] %122   = BitCastU32F32 %121 (uses: 1)
+[000059ec86e68818]          SetVectorRegister VGPR7, %122
+[000059ec86e688d0]          Void
+[000059ec86e68988] %123   = BitCastF32U32 %15 (uses: 1)
+[000059ec86e68a40] %124   = FPMul32 %123, #0.5 (uses: 2)
+[000059ec86e68af8] %125   = BitCastU32F32 %124 (uses: 1)
+[000059ec86e68bb0]          SetVectorRegister VGPR19, %125
+[000059ec86e68c68]          Void
+[000059ec86e68d20] %126   = BitCastF32U32 %17 (uses: 2)
+[000059ec86e68dd8]          Void
+[000059ec86e68e90]          Void
+[000059ec86e68f48] %127   = FPMul32 %126, #0.2 (uses: 2)
+[000059ec86e69000] %128   = BitCastU32F32 %127 (uses: 1)
+[000059ec86e690b8]          SetVectorRegister VGPR8, %128
+[000059ec86e69170]          Void
+[000059ec86e69228]          Void
+[000059ec86e692e0] %129   = FPAdd32 #0.1938925, %119 (uses: 2)
+[000059ec86e69398] %130   = BitCastU32F32 %129 (uses: 1)
+[000059ec86e69450]          SetVectorRegister VGPR14, %130
+[000059ec86e69508]          Void
+[000059ec86e695c0]          Void
+[000059ec86e69678] %131   = FPMul32 #6.2831855, %114 (uses: 3)
+[000059ec86e69730] %132   = BitCastU32F32 %131 (uses: 1)
+[000059ec86e697e8]          SetVectorRegister VGPR16, %132
+[000059ec86e698a0]          Void
+[000059ec86e69958]          Void
+[000059ec86e69a10] %133   = FPMul32 #3.1415927, %114 (uses: 2)
+[000059ec86e69ac8] %134   = BitCastU32F32 %133 (uses: 1)
+[000059ec86e69b80]          SetVectorRegister VGPR6, %134
+[000059ec86e69c38]          Void
+[000059ec86e69cf0]          Void
+[000059ec86e69da8]          Void
+[000059ec86e69e60]          Void
+[000059ec86e69f18] %135   = FPMul32 %129, %88 (uses: 2)
+[000059ec86e69fd0] %136   = BitCastU32F32 %135 (uses: 1)
+[000059ec86e6a088]          SetVectorRegister VGPR14, %136
+[000059ec86e6a140]          Void
+[000059ec86e6a1f8]          Void
+[000059ec86e6a2b0] %137   = FPRecip32 %131 (uses: 2)
+[000059ec86e6a368] %138   = BitCastU32F32 %137 (uses: 1)
+[000059ec86e6a420]          SetVectorRegister VGPR17, %138
+[000059ec86e6a4d8]          Void
+[000059ec86e6a590]          Void
+[000059ec86e6a648] %139   = FPAdd32 #-0.33267564, %135 (uses: 2)
+[000059ec86e6a700] %140   = BitCastU32F32 %139 (uses: 1)
+[000059ec86e6a7b8]          SetVectorRegister VGPR14, %140
+[000059ec86e6a870]          Void
+[000059ec86e6a928]          Void
+[000059ec86e6a9e0]          Void
+[000059ec86e6aa98]          Void
+[000059ec86e6ab50] %141   = FPMul32 %139, %88 (uses: 2)
+[000059ec86e6ac08] %142   = BitCastU32F32 %141 (uses: 1)
+[000059ec86e6acc0]          SetVectorRegister VGPR14, %142
+[000059ec86e6ad78]          Void
+[000059ec86e6ae30]          Void
+[000059ec86e6aee8] %143   = FPAdd32 #0.9999793, %141 (uses: 2)
+[000059ec86e6afa0] %144   = BitCastU32F32 %143 (uses: 1)
+[000059ec86e6b058]          SetVectorRegister VGPR14, %144
+[000059ec86e6b110]          Void
+[000059ec86e6b1c8]          Void
+[000059ec86e6b280]          Void
+[000059ec86e6b338]          Void
+[000059ec86e6b3f0] %145   = FPMul32 %84, %143 (uses: 2)
+[000059ec86e6b4a8] %146   = BitCastU32F32 %145 (uses: 1)
+[000059ec86e6b560]          SetVectorRegister VGPR12, %146
+[000059ec86e6b618]          Void
+[000059ec86e6b6d0]          Void
+[000059ec86e6b788]          Void
+[000059ec86e6b840]          Void
+[000059ec86e6b8f8] %147   = FPAdd32 %145, %80 (uses: 1)
+[000059ec86e6b9b0] %148   = BitCastU32F32 %147 (uses: 2)
+[000059ec86e6ba68]          SetVectorRegister VGPR12, %148
+[000059ec86e6bb20]          Void
+[000059ec86e6bbd8]          Void
+[000059ec86e6bc90]          Void
+[000059ec86e6bd48] %149   = BitwiseAnd32 #2147483647, %148 (uses: 1)
+[000059ec86e6be00]          Void
+[000059ec86e6beb8] %150   = BitwiseAnd32 #2147483648, %72 (uses: 1)
+[000059ec86e6bf70] %151   = BitwiseOr32 %149, %150 (uses: 2)
+[000059ec86e6c028]          SetVectorRegister VGPR12, %151
+[000059ec86e6c0e0]          Void
+[000059ec86e6c198]          Void
+[000059ec86e6c250]          Void
+[000059ec86e6c308] %152   = BitCastF32U32 %151 (uses: 1)
+[000059ec86e6c3c0] %153   = FPAdd32 %86, %152 (uses: 3)
+[000059ec86e6c478] %154   = BitCastU32F32 %153 (uses: 1)
+[000059ec86e6c530]          SetVectorRegister VGPR15, %154
+[000059ec86e6c5e8]          Void
+[000059ec86e6c6a0]          Void
+[000059ec86e6c758]          Void
+[000059ec86e6c810]          Void
+[000059ec86e6c8c8]          Void
+[000059ec86e6c980]          Void
+[000059ec86e6ca38]          Void
+[000059ec86e6caf0] %155   = FPNeg32 %153 (uses: 1)
+[000059ec86e6cba8]          Void
+[000059ec86e6cc60]          Void
+[000059ec86e6cd18] %156   = SelectF32 %94, %155, %153 (uses: 3)
+[000059ec86e6cdd0] %157   = BitCastU32F32 %156 (uses: 1)
+[000059ec86e6ce88]          SetVectorRegister VGPR15, %157
+[000059ec86e6cf40]          Void
+[000059ec86e6cff8]          Void
+[000059ec86e6d0b0]          Void
+[000059ec86e6d168]          Void
+[000059ec86e6d220] %158   = FPMul32 %156, %137 (uses: 2)
+[000059ec86e6d2d8] %159   = BitCastU32F32 %158 (uses: 1)
+[000059ec86e6d390]          SetVectorRegister VGPR17, %159
+[000059ec86e6d448]          Void
+[000059ec86e6d500]          Void
+[000059ec86e6d5b8] %160   = FPFloor32 %158 (uses: 2)
+[000059ec86e6d670] %161   = BitCastU32F32 %160 (uses: 1)
+[000059ec86e6d728]          SetVectorRegister VGPR17, %161
+[000059ec86e6d7e0]          Void
+[000059ec86e6d898]          Void
+[000059ec86e6d950]          Void
+[000059ec86e6da08]          Void
+[000059ec86e6dac0] %162   = FPMul32 %131, %160 (uses: 2)
+[000059ec86e6db78] %163   = BitCastU32F32 %162 (uses: 1)
+[000059ec86e6dc30]          SetVectorRegister VGPR16, %163
+[000059ec86e6dce8]          Void
+[000059ec86e6dda0]          Void
+[000059ec86e6de58]          Void
+[000059ec86e6df10]          Void
+[000059ec86e6dfc8] %164   = FPSub32 %156, %162 (uses: 2)
+[000059ec86e6e080] %165   = BitCastU32F32 %164 (uses: 1)
+[000059ec86e6e138]          SetVectorRegister VGPR15, %165
+[000059ec86e6e1f0]          Void
+[000059ec86e6e2a8]          Void
+[000059ec86e6e360]          Void
+[000059ec86e6e418]          Void
+[000059ec86e6e4d0] %166   = FPSub32 %164, %133 (uses: 2)
+[000059ec86e6e588] %167   = BitCastU32F32 %166 (uses: 1)
+[000059ec86e6e640]          SetVectorRegister VGPR15, %167
+[000059ec86e6e6f8]          Void
+[000059ec86e6e7b0]          Void
+[000059ec86e6e868]          Void
+[000059ec86e6e920]          Void
+[000059ec86e6e9d8] %168   = FPAbs32 %166 (uses: 1)
+[000059ec86e6ea90] %169   = FPMul32 #0.15915494, %168 (uses: 2)
+[000059ec86e6eb48] %170   = BitCastU32F32 %169 (uses: 1)
+[000059ec86e6ec00]          SetVectorRegister VGPR15, %170
+[000059ec86e6ecb8]          Void
+[000059ec86e6ed70]          Void
+[000059ec86e6ee28] %171   = FPFract32 %169 (uses: 3)
+[000059ec86e6eee0] %172   = BitCastU32F32 %171 (uses: 1)
+[000059ec86e6ef98]          SetVectorRegister VGPR15, %172
+[000059ec86e6f050]          Void
+[000059ec86e6f108]          Void
+[000059ec86e6f1c0] %173   = FPCos %171 (uses: 2)
+[000059ec86e6f278] %174   = BitCastU32F32 %173 (uses: 1)
+[000059ec86e6f330]          SetVectorRegister VGPR20, %174
+[000059ec86e6f3e8]          Void
+[000059ec86e6f4a0]          Void
+[000059ec86e6f558] %175   = FPSin %171 (uses: 2)
+[000059ec86e6f610] %176   = BitCastU32F32 %175 (uses: 1)
+[000059ec86e6f6c8]          SetVectorRegister VGPR15, %176
+[000059ec86e6f780]          Void
+[000059ec86e6f838]          Void
+[000059ec86e6f8f0] %177   = FPMul32 #20, %173 (uses: 2)
+[000059ec86e6f9a8] %178   = BitCastU32F32 %177 (uses: 1)
+[000059ec86e6fa60]          SetVectorRegister VGPR20, %178
+[000059ec86e6fb18]          Void
+[000059ec86e6fbd0]          Void
+[000059ec86e6fc88]          Void
+[000059ec86e6fd40]          Void
+[000059ec86e6fdf8] %179   = FPMul32 %177, %99 (uses: 2)
+[000059ec86e6feb0] %180   = BitCastU32F32 %179 (uses: 1)
+[000059ec86e6ff68]          SetVectorRegister VGPR20, %180
+[000059ec86e70020]          Void
+[000059ec86e700d8]          Void
+[000059ec86e70190]          Void
+[000059ec86e70248]          Void
+[000059ec86e70300] %181   = FPAdd32 %179, %117 (uses: 2)
+[000059ec86e703b8] %182   = BitCastU32F32 %181 (uses: 1)
+[000059ec86e70470]          SetVectorRegister VGPR20, %182
+[000059ec86e70528]          Void
+[000059ec86e705e0]          Void
+[000059ec86e70698] %183   = FPMul32 #20, %175 (uses: 2)
+[000059ec86e70750] %184   = BitCastU32F32 %183 (uses: 1)
+[000059ec86e70808]          SetVectorRegister VGPR15, %184
+[000059ec86e708c0]          Void
+[000059ec86e70978]          Void
+[000059ec86e70a30]          Void
+[000059ec86e70ae8]          Void
+[000059ec86e70ba0] %185   = FPMul32 #0.15915494, %181 (uses: 2)
+[000059ec86e70c58] %186   = BitCastU32F32 %185 (uses: 1)
+[000059ec86e70d10]          SetVectorRegister VGPR20, %186
+[000059ec86e70dc8]          Void
+[000059ec86e70e80]          Void
+[000059ec86e70f38]          Void
+[000059ec86e70ff0]          Void
+[000059ec86e710a8] %187   = FPMul32 %183, %99 (uses: 2)
+[000059ec86e71160] %188   = BitCastU32F32 %187 (uses: 1)
+[000059ec86e71218]          SetVectorRegister VGPR15, %188
+[000059ec86e712d0]          Void
+[000059ec86e71388]          Void
+[000059ec86e71440] %189   = FPFract32 %185 (uses: 2)
+[000059ec86e714f8] %190   = BitCastU32F32 %189 (uses: 1)
+[000059ec86e715b0]          SetVectorRegister VGPR20, %190
+[000059ec86e71668]          Void
+[000059ec86e71720]          Void
+[000059ec86e717d8]          Void
+[000059ec86e71890]          Void
+[000059ec86e71948] %191   = FPAdd32 %187, %121 (uses: 2)
+[000059ec86e71a00] %192   = BitCastU32F32 %191 (uses: 1)
+[000059ec86e71ab8]          SetVectorRegister VGPR15, %192
+[000059ec86e71b70]          Void
+[000059ec86e71c28]          Void
+[000059ec86e71ce0] %193   = FPSin %189 (uses: 2)
+[000059ec86e71d98] %194   = BitCastU32F32 %193 (uses: 1)
+[000059ec86e71e50]          SetVectorRegister VGPR20, %194
+[000059ec86e71f08]          Void
+[000059ec86e71fc0]          Void
+[000059ec86e72078]          Void
+[000059ec86e72130]          Void
+[000059ec86e721e8] %195   = FPMul32 #0.15915494, %191 (uses: 2)
+[000059ec86e722a0] %196   = BitCastU32F32 %195 (uses: 1)
+[000059ec86e72358]          SetVectorRegister VGPR15, %196
+[000059ec86e72410]          Void
+[000059ec86e724c8]          Void
+[000059ec86e72580] %197   = FPFract32 %195 (uses: 2)
+[000059ec86e72638] %198   = BitCastU32F32 %197 (uses: 1)
+[000059ec86e726f0]          SetVectorRegister VGPR15, %198
+[000059ec86e727a8]          Void
+[000059ec86e72860]          Void
+[000059ec86e72918] %199   = FPCos %197 (uses: 2)
+[000059ec86e729d0] %200   = BitCastU32F32 %199 (uses: 1)
+[000059ec86e72a88]          SetVectorRegister VGPR15, %200
+[000059ec86e72b40]          Void
+[000059ec86e72bf8]          Void
+[000059ec86e72cb0]          Void
+[000059ec86e72d68]          Void
+[000059ec86e72e20] %201   = FPMul32 %193, %199 (uses: 3)
+[000059ec86e72ed8] %202   = BitCastU32F32 %201 (uses: 1)
+[000059ec86e72f90]          SetVectorRegister VGPR20, %202
+[000059ec86e73048]          Void
+[000059ec86e73100]          Void
+[000059ec86e731b8] %203   = FPMul32 #0.5, %201 (uses: 2)
+[000059ec86e73270] %204   = BitCastU32F32 %203 (uses: 1)
+[000059ec86e73328]          SetVectorRegister VGPR21, %204
+[000059ec86e733e0]          Void
+[000059ec86e73498]          Void
+[000059ec86e73550]          Void
+[000059ec86e73608]          Void
+[000059ec86e736c0] %205   = FPAbs32 %201 (uses: 1)
+[000059ec86e73778] %206   = FPAdd32 #-0.4, %205 (uses: 2)
+[000059ec86e73830] %207   = BitCastU32F32 %206 (uses: 1)
+[000059ec86e738e8]          SetVectorRegister VGPR20, %207
+[000059ec86e739a0]          Void
+[000059ec86e73a58]          Void
+[000059ec86e73b10] %208   = FPAdd32 #0.5, %203 (uses: 2)
+[000059ec86e73bc8] %209   = BitCastU32F32 %208 (uses: 1)
+[000059ec86e73c80]          SetVectorRegister VGPR21, %209
+[000059ec86e73d38]          Void
+[000059ec86e73df0]          Void
+[000059ec86e73ea8]          Void
+[000059ec86e73f60]          Void
+[000059ec86e74018] %210   = FPMul32 #10.000001, %206 (uses: 1)
+[000059ec86e740d0] %211   = FPSaturate32 %210 (uses: 4)
+[000059ec86e74188] %212   = BitCastU32F32 %211 (uses: 1)
+[000059ec86e74240]          SetVectorRegister VGPR20, %212
+[000059ec86e742f8]          Void
+[000059ec86e743b0]          Void
+[000059ec86e74468]          Void
+[000059ec86e74520]          Void
+[000059ec86e745d8] %213   = FPAdd32 %208, %124 (uses: 2)
+[000059ec86e74690] %214   = BitCastU32F32 %213 (uses: 1)
+[000059ec86e74748]          SetVectorRegister VGPR21, %214
+[000059ec86e74800]          Void
+[000059ec86e748b8]          Void
+[000059ec86e74970] %215   = FPMul32 #-2, %211 (uses: 2)
+[000059ec86e74a28] %216   = BitCastU32F32 %215 (uses: 1)
+[000059ec86e74ae0]          SetVectorRegister VGPR22, %216
+[000059ec86e74b98]          Void
+[000059ec86e74c50]          Void
+[000059ec86e74d08]          Void
+[000059ec86e74dc0]          Void
+[000059ec86e74e78] %217   = FPAdd32 %213, %127 (uses: 1)
+[000059ec86e74f30] %218   = FPSaturate32 %217 (uses: 3)
+[000059ec86e74fe8] %219   = BitCastU32F32 %218 (uses: 1)
+[000059ec86e750a0]          SetVectorRegister VGPR21, %219
+[000059ec86e75158]          Void
+[000059ec86e75210]          Void
+[000059ec86e752c8] %220   = FPAdd32 #3, %215 (uses: 2)
+[000059ec86e75380] %221   = BitCastU32F32 %220 (uses: 1)
+[000059ec86e75438]          SetVectorRegister VGPR22, %221
+[000059ec86e754f0]          Void
+[000059ec86e755a8]          Void
+[000059ec86e75660] %222   = FPMul32 #-0.7, %218 (uses: 2)
+[000059ec86e75718] %223   = BitCastU32F32 %222 (uses: 1)
+[000059ec86e757d0]          SetVectorRegister VGPR23, %223
+[000059ec86e75888]          Void
+[000059ec86e75940]          Void
+[000059ec86e759f8] %224   = FPMul32 #0.7, %218 (uses: 2)
+[000059ec86e75ab0] %225   = BitCastU32F32 %224 (uses: 1)
+[000059ec86e75b68]          SetVectorRegister VGPR21, %225
+[000059ec86e75c20]          Void
+[000059ec86e75cd8]          Void
+[000059ec86e75d90]          Void
+[000059ec86e75e48]          Void
+[000059ec86e75f00] %226   = FPMul32 %211, %220 (uses: 2)
+[000059ec86e75fb8] %227   = BitCastU32F32 %226 (uses: 1)
+[000059ec86e76070]          SetVectorRegister VGPR22, %227
+[000059ec86e76128]          Void
+[000059ec86e761e0]          Void
+[000059ec86e76298] %228   = FPAdd32 #0.8, %222 (uses: 2)
+[000059ec86e76350] %229   = BitCastU32F32 %228 (uses: 1)
+[000059ec86e76408]          SetVectorRegister VGPR23, %229
+[000059ec86e764c0]          Void
+[000059ec86e76578]          Void
+[000059ec86e76630] %230   = FPAdd32 #0.1, %224 (uses: 2)
+[000059ec86e766e8] %231   = BitCastU32F32 %230 (uses: 1)
+[000059ec86e767a0]          SetVectorRegister VGPR21, %231
+[000059ec86e76858]          Void
+[000059ec86e76910]          Void
+[000059ec86e769c8]          Void
+[000059ec86e76a80]          Void
+[000059ec86e76b38] %232   = FPMul32 %211, %226 (uses: 2)
+[000059ec86e76bf0] %233   = BitCastU32F32 %232 (uses: 1)
+[000059ec86e76ca8]          SetVectorRegister VGPR20, %233
+[000059ec86e76d60]          Void
+[000059ec86e76e18]          Void
+[000059ec86e76ed0]          Void
+[000059ec86e76f88]          Void
+[000059ec86e77040] %234   = FPMul32 %126, %232 (uses: 4)
+[000059ec86e770f8] %235   = BitCastU32F32 %234 (uses: 1)
+[000059ec86e771b0]          SetVectorRegister VGPR20, %235
+[000059ec86e77268]          Void
+[000059ec86e77320]          Void
+[000059ec86e773d8]          Void
+[000059ec86e77490]          Void
+[000059ec86e77548] %236   = FPAdd32 %228, %234 (uses: 3)
+[000059ec86e77600] %237   = BitCastU32F32 %236 (uses: 1)
+[000059ec86e776b8]          SetVectorRegister VGPR23, %237
+[000059ec86e77770]          Void
+[000059ec86e77828]          Void
+[000059ec86e778e0]          Void
+[000059ec86e77998]          Void
+[000059ec86e77a50] %238   = FPAdd32 %230, %234 (uses: 3)
+[000059ec86e77b08] %239   = BitCastU32F32 %238 (uses: 1)
+[000059ec86e77bc0]          SetVectorRegister VGPR21, %239
+[000059ec86e77c78]          Void
+[000059ec86e77d30]          Void
+[000059ec86e77de8] %240   = FPAdd32 #0.9, %234 (uses: 3)
+[000059ec86e77ea0] %241   = BitCastU32F32 %240 (uses: 1)
+[000059ec86e77f58]          SetVectorRegister VGPR20, %241
+[000059ec86e78010]          Void
+[000059ec86e780c8]          Void
+[000059ec86e78180]          Void
+[000059ec86e78238]          Void
+[000059ec86e782f0] %242   = CompositeConstructF32x2 %236, %238 (uses: 1)
+[000059ec86e783a8] %243   = PackHalf2x16 %242 (uses: 1)
+[000059ec86e78460]          SetVectorRegister VGPR23, %243
+[000059ec86e78518]          Void
+[000059ec86e785d0]          Void
+[000059ec86e78688] %244   = CompositeConstructF32x2 %240, #1 (uses: 1)
+[000059ec86e78740] %245   = PackHalf2x16 %244 (uses: 1)
+[000059ec86e787f8]          SetVectorRegister VGPR20, %245
+[000059ec86e788b0]          Void
+[000059ec86e78968]          Void
+[000059ec86e78a20]          Void
+[000059ec86e78ad8]          Void
+[000059ec86e78b90]          Void
+[000059ec86e78c48]          Void
+[000059ec86e78d00]          Void
+[000059ec86e78db8]          Void
+[000059ec86e78e70]          SetAttribute RenderTarget0, %236, #0
+[000059ec86e78f28]          SetAttribute RenderTarget0, %238, #1
+[000059ec86e78fe0]          SetAttribute RenderTarget0, %240, #2
+[000059ec86e79098]          SetAttribute RenderTarget0, #1, #3
+[000059ec86e79150]          Void
+[000059ec86e79208]          Void
+[000059ec86e792c0]          Void
+

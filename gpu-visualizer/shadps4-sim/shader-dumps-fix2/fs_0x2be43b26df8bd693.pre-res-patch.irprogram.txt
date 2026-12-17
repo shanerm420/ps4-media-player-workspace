@@ -1,0 +1,80 @@
+Block $0 predecessors []
+[000059ec86e5bd68]          Prologue
+[000059ec86e5be20]          SetExec #true
+[000059ec86e5bed8] %2     = GetUserData SGPR0 (uses: 1)
+[000059ec86e5bf90]          SetScalarRegister SGPR0, %2
+[000059ec86e5c048] %3     = GetUserData SGPR1 (uses: 1)
+[000059ec86e5c100]          SetScalarRegister SGPR1, %3
+[000059ec86e5c1b8] %4     = GetUserData SGPR2 (uses: 2)
+[000059ec86e5c270]          SetScalarRegister SGPR2, %4
+[000059ec86e58b18]          SetScalarRegister SGPR3, #0
+[000059ec86e58bd0]          Void
+[000059ec86e58c88]          Void
+[000059ec86e58d40] %5     = CompositeConstructU32x2 %4, #0 (uses: 4)
+[000059ec86e58df8]          Void
+[000059ec86e58eb0] %6     = ReadConst (flags=0x10)  %5, #0 (uses: 2)
+[000059ec86e58f68]          SetScalarRegister SGPR0, %6
+[000059ec86e59020]          Void
+[000059ec86e590d8] %7     = ReadConst (flags=0x11)  %5, #1 (uses: 2)
+[000059ec86e59190]          SetScalarRegister SGPR1, %7
+[000059ec86e59248]          Void
+[000059ec86e59300] %8     = ReadConst (flags=0x12)  %5, #2 (uses: 2)
+[000059ec86e593b8]          SetScalarRegister SGPR2, %8
+[000059ec86e59470]          Void
+[000059ec86e59528] %9     = ReadConst (flags=0x13)  %5, #3 (uses: 2)
+[000059ec86e595e0]          SetScalarRegister SGPR3, %9
+[000059ec86e59698]          Void
+[000059ec86e59750]          Void
+[000059ec86e59808]          Void
+[000059ec86e598c0]          Void
+[000059ec86e59978] %10    = CompositeConstructU32x4 %6, %7, %8, %9 (uses: 4)
+[000059ec86e59a30]          Void
+[000059ec86e59ae8] %11    = ReadConstBuffer (sharp_source=false, flatbuf_off_dw=0x0)  %10, #0 (uses: 2)
+[000059ec86e59ba0]          SetScalarRegister SGPR0, %11
+[000059ec86e59c58]          Void
+[000059ec86e59d10] %12    = ReadConstBuffer (sharp_source=false, flatbuf_off_dw=0x0)  %10, #1 (uses: 4)
+[000059ec86e59dc8]          SetScalarRegister SGPR1, %12
+[000059ec86e59e80]          Void
+[000059ec86e59f38] %13    = ReadConstBuffer (sharp_source=false, flatbuf_off_dw=0x0)  %10, #2 (uses: 2)
+[000059ec86e59ff0]          SetScalarRegister SGPR2, %13
+[000059ec86e5a0a8]          Void
+[000059ec86e5a160] %14    = ReadConstBuffer (sharp_source=false, flatbuf_off_dw=0x0)  %10, #3 (uses: 4)
+[000059ec86e5a218]          SetScalarRegister SGPR3, %14
+[000059ec86e5a2d0]          Void
+[000059ec86e5a388] %15    = BitCastF32U32 %12 (uses: 0)
+[000059ec86e5a440]          Void
+[000059ec86e5a4f8]          SetVectorRegister VGPR0, %12
+[000059ec86e5a5b0]          Void
+[000059ec86e5a668] %16    = BitCastF32U32 %14 (uses: 0)
+[000059ec86e5a720]          Void
+[000059ec86e5a7d8]          SetVectorRegister VGPR1, %14
+[000059ec86e5a890]          Void
+[000059ec86e5a948] %17    = BitCastF32U32 %11 (uses: 2)
+[000059ec86e5aa00]          Void
+[000059ec86e5aab8] %18    = BitCastF32U32 %12 (uses: 2)
+[000059ec86e5ab70] %19    = CompositeConstructF32x2 %17, %18 (uses: 1)
+[000059ec86e5ac28] %20    = PackHalf2x16 %19 (uses: 1)
+[000059ec86e5ace0]          SetVectorRegister VGPR0, %20
+[000059ec86e5ad98]          Void
+[000059ec86e5ae50] %21    = BitCastF32U32 %13 (uses: 2)
+[000059ec86e5af08]          Void
+[000059ec86e5afc0] %22    = BitCastF32U32 %14 (uses: 2)
+[000059ec86e5b078] %23    = CompositeConstructF32x2 %21, %22 (uses: 1)
+[000059ec86e5b130] %24    = PackHalf2x16 %23 (uses: 1)
+[000059ec86e5b1e8]          SetVectorRegister VGPR1, %24
+[000059ec86e5b2a0]          Void
+[000059ec86e5b358]          Void
+[000059ec86e5b410]          Void
+[000059ec86e5b4c8]          Void
+[000059ec86e5b580]          Void
+[000059ec86e5b638]          Void
+[000059ec86e5b6f0]          Void
+[000059ec86e5b7a8]          Void
+[000059ec86e5b860]          SetAttribute RenderTarget0, %17, #0
+[000059ec86e5b918]          SetAttribute RenderTarget0, %18, #1
+[000059ec86e5b9d0]          SetAttribute RenderTarget0, %21, #2
+[000059ec86e5ba88]          SetAttribute RenderTarget0, %22, #3
+[000059ec86e5bb40]          Void
+[000059ec86e5bbf8]          Void
+[000059ec86e5bcb0]          Void
+

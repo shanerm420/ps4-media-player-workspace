@@ -1,0 +1,257 @@
+probe-port: started, build v1.17-bad82e6dff7f
+probe-port: one run, two doors - user id (sweep) then device id (device service)
+probe-port: neo mode 0
+probe-port: app category gd - the only difference from the other stamp of this probe
+before: sceSysmoduleLoadModuleInternal(USER_SERVICE, AUDIOOUT)
+user: LoadModule(USER_SERVICE) rc=0x00000000 ok
+user: LoadModule(AUDIOOUT) rc=0x00000000 ok
+before: sceUserServiceInitialize
+user: Initialize rc=0x00000000 ok
+user: GetInitialUser rc=0x00000000 uid=0x11BBD17D
+user: GetForegroundUser rc=0x00000000 uid=0x11BBD17D
+before: sceUserServiceGetLoginUserIdList
+user: GetLoginUserIdList rc=0x00000000 ok
+user: logged-in slot 0 = 0x11BBD17D  <- the initial user
+user: logged-in slot 1 = 0xFFFFFFFF
+user: logged-in slot 2 = 0xFFFFFFFF
+user: logged-in slot 3 = 0xFFFFFFFF
+before: sceAudioOutInit
+init: sceAudioOutInit rc=0x00000000 ok
+before: sceAudioOutOpen(port=0 C-main, uid=0xFF, grain=2048, rate=48000)
+open: C-main uid=0xFF grain=2048 -> 0x20000007 HANDLE - the port opened
+open: handle=0x20000007 port-type=0 port-index=7
+sweep: C-main ACCEPTS uid=0xFF grain=2048 - the arms play through this handle for the rest of the run
+before: sceAudioOutOpen(port=1 A-bgm, uid=0xFF, grain=2048, rate=48000)
+open: A-bgm uid=0xFF grain=2048 -> 0x20010008 HANDLE - the port opened
+open: handle=0x20010008 port-type=1 port-index=8
+sweep: A-bgm ACCEPTS uid=0xFF grain=2048 - the arms play through this handle for the rest of the run
+probe-port: main handle=0x20000007 uid=0xFF grain=2048; bgm handle=0x20010008 uid=0xFF grain=2048
+verdict: category gd; lease never attempted
+verdict: BGM port OPENED as uid=0xFF grain=2048 handle=0x20010008
+verdict: MAIN port OPENED as uid=0xFF grain=2048 handle=0x20000007
+verdict: the tones are the test - whatever is still audible over a running game is the answer for a gd title
+probe-port: 440=BGM 880=MAIN 660=BGM+lease; start a game any time; first tone in 10 s
+countdown: 10
+countdown: 9
+countdown: 8
+countdown: 7
+countdown: 6
+countdown: 5
+countdown: 4
+countdown: 3
+countdown: 2
+countdown: 1
+cycle: 1 of 2 begins
+arm: A-bgm PLAYING NOW - tone 440 Hz, 30 s, wall=1796107784
+play: A-bgm t=1s wall=1796107785
+play: A-bgm t=2s wall=1796107786
+play: A-bgm t=3s wall=1796107787
+play: A-bgm t=4s wall=1796107788
+play: A-bgm t=5s wall=1796107789
+play: A-bgm t=6s wall=1796107790
+play: A-bgm t=7s wall=1796107791
+play: A-bgm t=8s wall=1796107792
+play: A-bgm t=9s wall=1796107793
+play: A-bgm t=10s wall=1796107794
+play: A-bgm t=11s wall=1796107795
+play: A-bgm t=12s wall=1796107796
+play: A-bgm t=13s wall=1796107797
+play: A-bgm t=14s wall=1796107798
+play: A-bgm t=15s wall=1796107799
+play: A-bgm t=16s wall=1796107800
+play: A-bgm t=17s wall=1796107801
+play: A-bgm t=18s wall=1796107802
+play: A-bgm t=19s wall=1796107803
+play: A-bgm t=20s wall=1796107804
+play: A-bgm t=21s wall=1796107805
+play: A-bgm t=22s wall=1796107806
+play: A-bgm t=23s wall=1796107807
+play: A-bgm t=24s wall=1796107808
+play: A-bgm t=25s wall=1796107809
+play: A-bgm t=26s wall=1796107810
+play: A-bgm t=27s wall=1796107811
+play: A-bgm t=28s wall=1796107812
+play: A-bgm t=29s wall=1796107813
+play: A-bgm t=30s wall=1796107814
+arm: A-bgm finished after 30 s of audio
+arm: C-main PLAYING NOW - tone 880 Hz, 30 s, wall=1796107814
+play: C-main t=1s wall=1796107815
+play: C-main t=2s wall=1796107816
+play: C-main t=3s wall=1796107817
+play: C-main t=4s wall=1796107818
+play: C-main t=5s wall=1796107819
+play: C-main t=6s wall=1796107820
+play: C-main t=7s wall=1796107821
+play: C-main t=8s wall=1796107822
+play: C-main t=9s wall=1796107823
+play: C-main t=10s wall=1796107824
+play: C-main t=11s wall=1796107825
+play: C-main t=12s wall=1796107826
+play: C-main t=13s wall=1796107827
+play: C-main t=14s wall=1796107828
+play: C-main t=15s wall=1796107829
+play: C-main t=16s wall=1796107830
+play: C-main t=17s wall=1796107831
+play: C-main t=18s wall=1796107832
+play: C-main t=19s wall=1796107833
+play: C-main t=20s wall=1796107834
+play: C-main t=21s wall=1796107835
+play: C-main t=22s wall=1796107836
+play: C-main t=23s wall=1796107837
+play: C-main t=24s wall=1796107838
+play: C-main t=25s wall=1796107839
+play: C-main t=26s wall=1796107840
+play: C-main t=27s wall=1796107841
+play: C-main t=28s wall=1796107842
+play: C-main t=29s wall=1796107843
+play: C-main t=30s wall=1796107844
+arm: C-main finished after 30 s of audio
+before: sceShellCoreUtilAcquireBgmCpuBudget
+lease: AcquireBgmCpuBudget rc=0x00000000 ok
+arm: B-bgm-lease PLAYING NOW - tone 660 Hz, 30 s, wall=1796107844
+play: B-bgm-lease t=1s wall=1796107845
+play: B-bgm-lease t=2s wall=1796107846
+play: B-bgm-lease t=3s wall=1796107847
+play: B-bgm-lease t=4s wall=1796107848
+play: B-bgm-lease t=5s wall=1796107849
+play: B-bgm-lease t=6s wall=1796107850
+play: B-bgm-lease t=7s wall=1796107851
+play: B-bgm-lease t=8s wall=1796107852
+play: B-bgm-lease t=9s wall=1796107853
+play: B-bgm-lease t=10s wall=1796107854
+play: B-bgm-lease t=11s wall=1796107855
+play: B-bgm-lease t=12s wall=1796107856
+play: B-bgm-lease t=13s wall=1796107857
+play: B-bgm-lease t=14s wall=1796107858
+play: B-bgm-lease t=15s wall=1796107859
+play: B-bgm-lease t=16s wall=1796107860
+play: B-bgm-lease t=17s wall=1796107861
+play: B-bgm-lease t=18s wall=1796107862
+play: B-bgm-lease t=19s wall=1796107863
+play: B-bgm-lease t=20s wall=1796107864
+play: B-bgm-lease t=21s wall=1796107865
+play: B-bgm-lease t=22s wall=1796107866
+play: B-bgm-lease t=23s wall=1796107867
+play: B-bgm-lease t=24s wall=1796107868
+play: B-bgm-lease t=25s wall=1796107869
+play: B-bgm-lease t=26s wall=1796107870
+play: B-bgm-lease t=27s wall=1796107871
+play: B-bgm-lease t=28s wall=1796107872
+play: B-bgm-lease t=29s wall=1796107873
+play: B-bgm-lease t=30s wall=1796107874
+arm: B-bgm-lease finished after 30 s of audio
+cycle: 2 of 2 begins
+arm: A-bgm PLAYING NOW - tone 440 Hz, 30 s, wall=1796107874
+play: A-bgm t=1s wall=1796107875
+play: A-bgm t=2s wall=1796107876
+play: A-bgm t=3s wall=1796107877
+play: A-bgm t=4s wall=1796107878
+play: A-bgm t=5s wall=1796107879
+play: A-bgm t=6s wall=1796107880
+play: A-bgm t=7s wall=1796107881
+play: A-bgm t=8s wall=1796107882
+play: A-bgm t=9s wall=1796107883
+play: A-bgm t=10s wall=1796107884
+play: A-bgm t=11s wall=1796107885
+play: A-bgm t=12s wall=1796107886
+play: A-bgm t=13s wall=1796107887
+play: A-bgm t=14s wall=1796107888
+play: A-bgm t=15s wall=1796107889
+play: A-bgm t=16s wall=1796107890
+play: A-bgm t=17s wall=1796107891
+play: A-bgm t=18s wall=1796107892
+play: A-bgm t=19s wall=1796107893
+play: A-bgm t=20s wall=1796107894
+play: A-bgm t=21s wall=1796107895
+play: A-bgm t=22s wall=1796107896
+play: A-bgm t=23s wall=1796107897
+play: A-bgm t=24s wall=1796107898
+play: A-bgm t=25s wall=1796107899
+play: A-bgm t=26s wall=1796107900
+play: A-bgm t=27s wall=1796107901
+play: A-bgm t=28s wall=1796107902
+play: A-bgm t=29s wall=1796107903
+play: A-bgm t=30s wall=1796107904
+arm: A-bgm finished after 30 s of audio
+arm: C-main PLAYING NOW - tone 880 Hz, 30 s, wall=1796107904
+play: C-main t=1s wall=1796107905
+play: C-main t=2s wall=1796107906
+play: C-main t=3s wall=1796107907
+play: C-main t=4s wall=1796107908
+play: C-main t=5s wall=1796107909
+play: C-main t=6s wall=1796107910
+play: C-main t=7s wall=1796107911
+play: C-main t=8s wall=1796107912
+play: C-main t=9s wall=1796107913
+play: C-main t=10s wall=1796107914
+play: C-main t=11s wall=1796107915
+play: C-main t=12s wall=1796107916
+play: C-main t=13s wall=1796107917
+play: C-main t=14s wall=1796107918
+play: C-main t=15s wall=1796107919
+play: C-main t=16s wall=1796107920
+play: C-main t=17s wall=1796107921
+play: C-main t=18s wall=1796107922
+play: C-main t=19s wall=1796107923
+play: C-main t=20s wall=1796107924
+play: C-main t=21s wall=1796107925
+play: C-main t=22s wall=1796107926
+play: C-main t=23s wall=1796107927
+play: C-main t=24s wall=1796107928
+play: C-main t=25s wall=1796107929
+play: C-main t=26s wall=1796107930
+play: C-main t=27s wall=1796107931
+play: C-main t=28s wall=1796107932
+play: C-main t=29s wall=1796107933
+play: C-main t=30s wall=1796107934
+arm: C-main finished after 30 s of audio
+before: sceShellCoreUtilAcquireBgmCpuBudget
+lease: AcquireBgmCpuBudget rc=0x00000000 ok
+arm: B-bgm-lease PLAYING NOW - tone 660 Hz, 30 s, wall=1796107934
+play: B-bgm-lease t=1s wall=1796107935
+play: B-bgm-lease t=2s wall=1796107936
+play: B-bgm-lease t=3s wall=1796107937
+play: B-bgm-lease t=4s wall=1796107938
+play: B-bgm-lease t=5s wall=1796107939
+play: B-bgm-lease t=6s wall=1796107940
+play: B-bgm-lease t=7s wall=1796107941
+play: B-bgm-lease t=8s wall=1796107942
+play: B-bgm-lease t=9s wall=1796107943
+play: B-bgm-lease t=10s wall=1796107944
+play: B-bgm-lease t=11s wall=1796107945
+play: B-bgm-lease t=12s wall=1796107946
+play: B-bgm-lease t=13s wall=1796107947
+play: B-bgm-lease t=14s wall=1796107948
+play: B-bgm-lease t=15s wall=1796107949
+play: B-bgm-lease t=16s wall=1796107950
+play: B-bgm-lease t=17s wall=1796107951
+play: B-bgm-lease t=18s wall=1796107952
+play: B-bgm-lease t=19s wall=1796107953
+play: B-bgm-lease t=20s wall=1796107954
+play: B-bgm-lease t=21s wall=1796107955
+play: B-bgm-lease t=22s wall=1796107956
+play: B-bgm-lease t=23s wall=1796107957
+play: B-bgm-lease t=24s wall=1796107958
+play: B-bgm-lease t=25s wall=1796107959
+play: B-bgm-lease t=26s wall=1796107960
+play: B-bgm-lease t=27s wall=1796107961
+play: B-bgm-lease t=28s wall=1796107962
+play: B-bgm-lease t=29s wall=1796107963
+play: B-bgm-lease t=30s wall=1796107964
+arm: B-bgm-lease finished after 30 s of audio
+before: sceAudioOutClose(BGM handle=0x20010008)
+close: BGM rc=0x00000000 ok
+before: sceAudioOutClose(MAIN handle=0x20000007)
+close: MAIN rc=0x00000000 ok
+summary: uid=0x11BBD17D bgm uid=0xFF grain=2048 main uid=0xFF grain=2048 lease=0x00000000
+before: sceLncUtilInitialize
+launch: Initialize rc=0x00000000 ok
+before: sceLncUtilStartLaunchAppByTitleId("CUSA02012", NULL, NULL)
+launch: StartLaunch(NULL) rc=0x80940005 LNC_UTIL INVALID_PARAM (the call's arguments, not the app)
+before: sceLncUtilStartLaunchAppByTitleId with a 32-byte param block, user 0x11BBD17D
+launch: StartLaunch(param) rc=0x80020016 KERNEL EINVAL (argument shape)
+before: sceLncUtilLaunchApp("CUSA02012", NULL, NULL)
+launch: LaunchApp(NULL) rc=0x80940005 LNC_UTIL INVALID_PARAM (the call's arguments, not the app)
+launch: done - a non-negative answer means the system accepted it
+verdict: ONE SENTENCE - a USER id opens the mixer (MAIN uid=0xFF grain=2048, BGM uid=0xFF grain=2048), so the player opens ports with that id and the device service needs no part in it
+probe-port: done

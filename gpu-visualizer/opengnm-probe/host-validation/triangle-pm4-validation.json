@@ -1,0 +1,34 @@
+{
+  "bytes": 1232,
+  "dwords": 308,
+  "packets": 55,
+  "draw_index_auto": {
+    "offset_dwords": 295,
+    "raw_header": "0xc0012d00",
+    "type": 3,
+    "opcode": 45,
+    "count": 1,
+    "size_dwords": 3,
+    "predication": 0,
+    "index_count": 3,
+    "draw_initiator": 2,
+    "source_select": 2
+  },
+  "trailing_nop": {
+    "offset_dwords": 298,
+    "raw_header": "0xc0021000",
+    "opcode": 16,
+    "count": 2
+  },
+  "primitive_type": {
+    "register": "R_030908_VGT_PRIMITIVE_TYPE",
+    "value": 4,
+    "name": "GNM_PT_TRILIST"
+  },
+  "predication_packet": false,
+  "last_packet": {
+    "opcode": 71,
+    "name": "PKT3_EVENT_WRITE_EOP"
+  },
+  "pass": true
+}

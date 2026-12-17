@@ -1,0 +1,45 @@
+# lookbench A/B, one halo field vs two, 2026-11-30
+# host: shared cloud VM, cc -O2, lookbench.c harness, interleaved rounds
+# baseline ea57ede / branch exp/post-one-field
+# columns: look, canvas, base_min_ms, exp_min_ms, base_med_ms, exp_med_ms
+PULSE      960    35.2    27.5    35.4    28.1
+SPECTRUM   960    61.4    53.2    63.3    55.8
+RADIAL     960    89.6    81.8    92.5    83.6
+WAVEFORM   960    46.4    39.2    47.1    41.6
+MIRROR     960    57.0    49.6    57.6    51.9
+BLOCKS     960    39.4    31.5    40.1    33.7
+SCOPE      960    71.1    63.0    71.9    65.3
+ORBIT      960    58.2    50.4    58.5    50.5
+LIQUID     960    55.2    47.1    55.3    47.5
+NEON       960    52.6    44.5    52.8    44.6
+FLAG       960    72.5    65.1    73.2    65.2
+DANCE      960   182.4   177.6   189.3   181.6
+WORM       960   145.3   140.2   150.5   142.5
+WINDMILL   960    91.1    82.5    91.8    83.4
+DANCE 2    960    85.0    77.0    86.0    79.2
+DANCE 3    960    91.5    80.5    95.1    82.0
+RAVE DJ    960   273.4   265.9   276.1   268.6
+TESSERACT  960    74.8    66.1    74.9    66.6
+TOTAL      960  1582.2  1442.7
+PULSE      1080   174.2   129.0   181.2   135.4
+SPECTRUM   1080   281.5   263.1   331.8   281.5
+RADIAL     1080   577.9   492.6   621.1   604.8
+WAVEFORM   1080   263.4   240.6   300.2   278.4
+MIRROR     1080   314.3   254.5   363.4   263.5
+BLOCKS     1080   204.4   149.5   218.5   217.0
+SCOPE      1080   357.9   336.2   513.3   398.6
+ORBIT      1080   334.1   259.6   396.3   287.9
+LIQUID     1080   309.9   226.1   317.2   235.9
+NEON       1080   274.7   199.5   344.9   199.9
+FLAG       1080   381.8   331.6   442.7   358.2
+DANCE      1080  1089.9   921.6  1128.0  1036.7
+WORM       1080   876.7   690.8   913.3   780.8
+WINDMILL   1080   529.7   378.8   582.2   383.8
+DANCE 2    1080   444.2   493.2   568.4   630.3
+DANCE 3    1080   470.6   656.0   557.4   729.9
+RAVE DJ    1080  1512.9  1577.6  1671.4  1737.0
+TESSERACT  1080   424.4   410.4   567.1   462.1
+TOTAL      1080  8822.6  8010.7
+
+# pixels at 960x540: 14 of 18 bit-identical; WAVEFORM, BLOCKS, ORBIT, FLAG
+# differ with mean 0.000/255, worst 1/255

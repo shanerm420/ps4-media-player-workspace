@@ -1,0 +1,5 @@
+[
+  {"stationuuid":"1","name":"FIP","url_resolved":"https://icecast.radiofrance.fr/fip-midfi.mp3","country":"France","codec":"MP3","bitrate":128,"tags":"jazz"},
+  {"stationuuid":"2","name":"NTS Radio 1","url_resolved":"https://stream-relay-geo.ntslive.net/stream","country":"United Kingdom","codec":"MP3","bitrate":192,"tags":"eclectic"},
+  {"stationuuid":"3","name":"KEXP 90.3 FM","url_resolved":"https://kexp-mp3-128.streamguys1.com/kexp128.mp3","country":"The United States Of America","codec":"MP3","bitrate":128}
+]

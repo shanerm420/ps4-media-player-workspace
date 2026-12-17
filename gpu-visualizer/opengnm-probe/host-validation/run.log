@@ -1,0 +1,9 @@
+submit: 0x00000000
+PM4 bytes: 1232
+PM4 dwords: 308
+PM4 packets: 55
+DRAW_INDEX_AUTO offset: 295 dwords
+DRAW_INDEX_AUTO count: 3
+DRAW_INDEX_AUTO raw: c0012d00 00000003 00000002
+PM4 dump: scratch/triangle-generic.pm4
+PM4 text: scratch/triangle-generic-pm4.txt

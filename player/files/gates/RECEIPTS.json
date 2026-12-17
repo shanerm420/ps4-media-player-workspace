@@ -1,0 +1,80 @@
+{
+ "receipts": {
+  "56ac1de0c635": {
+   "_at": "2026-12-05T18:10:56Z",
+   "aaa": {
+    "at": "2026-12-05T18:11:12Z",
+    "command": "python3 tools/aaa-bar.py",
+    "exit": 0,
+    "seconds": 0.2,
+    "source_id": "56ac1de0c635",
+    "tail": "aaa-bar: calibration 11.22 -> 11.21 ms (scale 1.001)\naaa-bar: total work 4558 ms against a recorded 4876 ms (-6.5%), calibrated\naaa-bar: ceiling 33.4 ms a frame; 22 of 22 looks are over it on the host (only a console run decides the ceiling)\n  debt, largest first: RAVE DJ 436 ms, MIRROR 386 ms, DANCE 349 ms, CIRCUIT 307 ms, WINDMILL 278 ms, AURORA 250 ms, DANCE 3 243 ms, TESSERACT 236 ms, RAIN 191 ms, ORBIT 178 ms, SCOPE 169 ms, SOLAR 162 ms, DANCE 2 161 ms, SPECTRUM 160 ms, WAVEFORM 150 ms, NEON 145 ms, BLOCKS 142 ms, WORM 141 ms, LIQUID 137 ms, FLAG 124 ms, RADIAL 107 ms, PULSE 104 ms\naaa-bar: 0 problems",
+    "tool_id": "960c38ba51ce"
+   },
+   "drift": {
+    "at": "2026-12-05T18:11:13Z",
+    "command": "python3 tools/gate-extra.py drift",
+    "exit": 0,
+    "seconds": 0.2,
+    "source_id": "56ac1de0c635",
+    "tail": "gate-extra drift: PASS - 22 looks, none grew past 8%",
+    "tool_id": "7d847c70dc64"
+   },
+   "guards": {
+    "at": "2026-12-05T18:11:27Z",
+    "command": "sh tools/prove-guards.sh 960 540",
+    "exit": 0,
+    "seconds": 10.3,
+    "source_id": "56ac1de0c635",
+    "tail": "guard proof: 22 looks, 0 differ\n[stderr]\nguards forced: 2",
+    "tool_id": "27c1477744df"
+   },
+   "manifest": {
+    "at": "2026-12-05T18:11:12Z",
+    "command": "python3 tools/check-manifest.py",
+    "exit": 0,
+    "seconds": 0.7,
+    "source_id": "56ac1de0c635",
+    "tail": "manifest check: 30 passed, 0 failed",
+    "tool_id": "88d88f01989b"
+   },
+   "pkg": {
+    "at": "2026-12-05T18:10:56Z",
+    "command": "python3 tools/check-pkg.py .",
+    "exit": 0,
+    "seconds": 0.4,
+    "source_id": "56ac1de0c635",
+    "tail": "PASS right.sprx exists and the gp4 ships it  (file ok)\nPASS package starts with the CNT container magic  (7f434e54)\nPASS package is not truncated at a suspicious size  (6619136 bytes)\nPASS the container's declared size is the file's size  (declared 6619136, file 6619136)\nPASS the PFS image fits inside the package  (14 entries, pfs 0x80000+0x5D0000 vs file 0x650000)\nPASS the entry table carries the license the fake verification reads  (LICENSE_DAT, LICENSE_INFO)\nPASS every hash and signature the packager wrote verifies  (28 verified)\nPASS the debug RIF signature verifies (what GoldHEN launches on)  ([OK]    (Signature) Debug RIF Signature @ 0x3600)\nPASS eboot.bin carries this source's hash  (56ac1de0c635)\nPASS the build id names version and source  (v2.26-56ac1de0c635)\nPASS eboot.bin is not older than the source it claims  (eboot mtime vs newest source file)\npackage check: 27 passed, 0 failed\n[stderr]\nnote: default roots (src,third_party) - the package build hashes rebuild/. as well; set STAMP_ROOTS to match it",
+    "tool_id": "4b3c3b27aa62"
+   },
+   "scale": {
+    "at": "2026-12-05T18:11:17Z",
+    "command": "python3 tools/gate-extra.py scale",
+    "exit": 0,
+    "seconds": 4.5,
+    "source_id": "56ac1de0c635",
+    "tail": "gate-extra scale: PASS - 22 looks scale within x2.25 pixels (slack 1.60)",
+    "tool_id": "7d847c70dc64"
+   },
+   "visuals": {
+    "at": "2026-12-05T18:11:12Z",
+    "command": "python3 tools/check-visuals.py",
+    "exit": 0,
+    "seconds": 0.1,
+    "source_id": "56ac1de0c635",
+    "tail": "visuals check: 22 registered, 20 rebuilt, 0 with a retired design comp, 0 problems",
+    "tool_id": "941b5e6ee677"
+   },
+   "warnings": {
+    "at": "2026-12-05T18:11:11Z",
+    "command": "python3 tools/check-warnings.py",
+    "exit": 0,
+    "seconds": 15.1,
+    "source_id": "56ac1de0c635",
+    "tail": "check-warnings: both host builds compile with no warning from our files",
+    "tool_id": "432bf7c82738"
+   }
+  }
+ },
+ "schema": 1
+}

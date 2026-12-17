@@ -1,0 +1,22 @@
+diff --git a/src/driver_orbis.c b/src/driver_orbis.c
+index 9221a97..31b9375 100644
+--- a/src/driver_orbis.c
++++ b/src/driver_orbis.c
+@@ -216,7 +216,16 @@ static bool opengnm_is_hle_runtime(void) {
+ 			if (sceKernelGetModuleInfo(modules[i], &info) != 0) {
+ 				continue;
+ 			}
+-			if (strstr(info.name, "GnmDriver")) {
++			if (!strstr(info.name, "GnmDriver")) {
++				continue;
++			}
++			/* HLE layers (e.g. shadPS4 0.21.1) also register an
++			 * HLE libSceGnmDriver.sprx module in the module list,
++			 * but it has no mapped image: its segments are empty.
++			 * Only a module with a mapped text segment is firmware. */
++			if (info.segmentCount > 0 &&
++			    info.segmentInfo[0].address != NULL &&
++			    info.segmentInfo[0].size != 0) {
+ 				found_gnmdriver = true;
+ 				break;
+ 			}

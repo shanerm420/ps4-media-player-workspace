@@ -1,0 +1,78 @@
+Block $0 predecessors []
+[000059ec86e5bb40]          Prologue
+[000059ec86e5bbf8]          SetExec #true
+[000059ec86e5bcb0] %2     = GetUserData SGPR0 (uses: 1)
+[000059ec86e5bd68]          SetScalarRegister SGPR0, %2
+[000059ec86e5be20] %3     = GetUserData SGPR1 (uses: 1)
+[000059ec86e5bed8]          SetScalarRegister SGPR1, %3
+[000059ec86e5bf90] %4     = GetAttributeU32 VertexId, #0 (uses: 3)
+[000059ec86e5c048] %5     = GetAttributeU32 InstanceId, #0 (uses: 0)
+[000059ec86e5c100]          SetVectorRegister VGPR0, %4
+[000059ec86e58b18]          SetVccHi #7
+[000059ec86e58bd0]          Void
+[000059ec86e58c88] %6     = BitwiseAnd32 #1, %4 (uses: 2)
+[000059ec86e58d40]          SetVectorRegister VGPR1, %6
+[000059ec86e58df8]          Void
+[000059ec86e58eb0]          Void
+[000059ec86e58f68] %7     = ShiftLeftLogical32 %6, #1 (uses: 2)
+[000059ec86e59020]          SetVectorRegister VGPR1, %7
+[000059ec86e590d8]          Void
+[000059ec86e59190] %8     = BitwiseAnd32 #4294967294, %4 (uses: 2)
+[000059ec86e59248]          SetVectorRegister VGPR0, %8
+[000059ec86e59300]          Void
+[000059ec86e593b8] %9     = IAdd32 %7, #4294967295 (uses: 3)
+[000059ec86e59470]          SetVectorRegister VGPR1, %9
+[000059ec86e59528] %10    = ULessThan32 %9, #4294967295 (uses: 1)
+[000059ec86e595e0] %11    = Ballot %10 (uses: 1)
+[000059ec86e59698] %12    = UnpackUint2x32 %11 (uses: 2)
+[000059ec86e59750] %13    = CompositeExtractU32x2 %12, #0 (uses: 1)
+[000059ec86e59808] %14    = CompositeExtractU32x2 %12, #1 (uses: 1)
+[000059ec86e598c0]          SetVccLo %13
+[000059ec86e59978]          SetVccHi %14
+[000059ec86e59a30]          Void
+[000059ec86e59ae8] %15    = IAdd32 %8, #4294967295 (uses: 3)
+[000059ec86e59ba0]          SetVectorRegister VGPR0, %15
+[000059ec86e59c58] %16    = ULessThan32 %15, #4294967295 (uses: 1)
+[000059ec86e59d10] %17    = Ballot %16 (uses: 1)
+[000059ec86e59dc8] %18    = UnpackUint2x32 %17 (uses: 2)
+[000059ec86e59e80] %19    = CompositeExtractU32x2 %18, #0 (uses: 1)
+[000059ec86e59f38] %20    = CompositeExtractU32x2 %18, #1 (uses: 1)
+[000059ec86e59ff0]          SetVccLo %19
+[000059ec86e5a0a8]          SetVccHi %20
+[000059ec86e5a160]          Void
+[000059ec86e5a218] %21    = ConvertF32S32 %9 (uses: 2)
+[000059ec86e5a2d0] %22    = BitCastU32F32 %21 (uses: 1)
+[000059ec86e5a388]          SetVectorRegister VGPR1, %22
+[000059ec86e5a440]          Void
+[000059ec86e5a4f8] %23    = ConvertF32S32 %15 (uses: 2)
+[000059ec86e5a5b0] %24    = BitCastU32F32 %23 (uses: 1)
+[000059ec86e5a668]          SetVectorRegister VGPR0, %24
+[000059ec86e5a720]          Void
+[000059ec86e5a7d8]          SetVectorRegister VGPR2, #0
+[000059ec86e5a890]          Void
+[000059ec86e5a948]          SetVectorRegister VGPR3, #1065353216
+[000059ec86e5aa00]          Void
+[000059ec86e5aab8]          Void
+[000059ec86e5ab70]          SetAttribute Position0, %21, #0
+[000059ec86e5ac28]          Void
+[000059ec86e5ace0]          Void
+[000059ec86e5ad98]          SetAttribute Position0, %23, #1
+[000059ec86e5ae50]          Void
+[000059ec86e5af08]          Void
+[000059ec86e5afc0]          SetAttribute Position0, #0, #2
+[000059ec86e5b078]          Void
+[000059ec86e5b130]          Void
+[000059ec86e5b1e8]          SetAttribute Position0, #1, #3
+[000059ec86e5b2a0]          Void
+[000059ec86e5b358]          Void
+[000059ec86e5b410]          SetAttribute Param0, #1, #0
+[000059ec86e5b4c8]          Void
+[000059ec86e5b580]          Void
+[000059ec86e5b638]          SetAttribute Param0, #1, #1
+[000059ec86e5b6f0]          Void
+[000059ec86e5b7a8]          Void
+[000059ec86e5b860]          SetAttribute Param0, #1, #2
+[000059ec86e5b918]          Void
+[000059ec86e5b9d0]          Void
+[000059ec86e5ba88]          SetAttribute Param0, #1, #3
+

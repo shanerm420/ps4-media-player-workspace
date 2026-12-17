@@ -1,0 +1,24 @@
+# host bench, shipping renderer rebuild/look.c, canvas=640x360 (the look buffer for 1080p), 3 runs, fastest
+# host numbers rank approaches; console numbers decide (R6/R24)
+style=0 name=SPECTRUM ms=17.42 fps=57.4 spread=17.42/17.42/17.44
+style=1 name=WAVEFORM ms=16.31 fps=61.3 spread=16.31/16.33/16.36
+style=2 name=RADIAL ms=11.67 fps=85.7 spread=11.67/11.67/11.69
+style=3 name=PULSE ms=11.22 fps=89.1 spread=11.22/11.25/11.27
+style=4 name=MIRROR ms=42.63 fps=23.5 spread=42.63/42.65/42.74
+style=5 name=BLOCKS ms=15.97 fps=62.6 spread=15.97/15.98/16.02
+style=6 name=SCOPE ms=19.69 fps=50.8 spread=19.69/19.71/19.73
+style=7 name=ORBIT ms=19.51 fps=51.3 spread=19.51/19.53/19.55
+style=8 name=LIQUID ms=15.04 fps=66.5 spread=15.04/15.05/15.07
+style=9 name=NEON ms=15.87 fps=63.0 spread=15.87/15.88/15.99
+style=10 name=FLAG ms=13.64 fps=73.3 spread=13.64/13.65/13.68
+style=11 name=DANCE ms=39.41 fps=25.4 spread=39.41/39.45/40.44
+style=12 name=WORM ms=15.50 fps=64.5 spread=15.50/15.53/15.54
+style=13 name=WINDMILL ms=30.65 fps=32.6 spread=30.65/30.66/30.73
+style=14 name=DANCE 2 ms=17.80 fps=56.2 spread=17.80/17.83/17.84
+style=15 name=DANCE 3 ms=26.95 fps=37.1 spread=26.95/26.96/27.00
+style=16 name=RAVE DJ ms=48.23 fps=20.7 spread=48.23/48.29/48.37
+style=17 name=TESSERACT ms=24.19 fps=41.3 spread=24.19/24.22/24.36
+style=18 name=AURORA ms=27.44 fps=36.4 spread=27.44/27.47/27.47
+style=19 name=RAIN ms=21.60 fps=46.3 spread=21.60/21.61/21.77
+style=20 name=SOLAR ms=17.74 fps=56.4 spread=17.74/17.81/17.85
+style=21 name=CIRCUIT ms=34.51 fps=29.0 spread=34.51/34.62/34.63

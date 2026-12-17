@@ -1,0 +1,11 @@
+# Deploy target for the install counter. Fill database_id from
+#   wrangler d1 create ump-count
+# then: wrangler d1 execute ump-count --remote --file=schema.sql && wrangler deploy
+name = "ump-count"
+main = "worker.js"
+compatibility_date = "2026-06-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ump-count"
+database_id = "00000000-0000-0000-0000-000000000000"

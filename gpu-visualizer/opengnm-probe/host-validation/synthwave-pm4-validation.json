@@ -1,0 +1,46 @@
+{
+  "bytes": 436,
+  "dwords": 109,
+  "packets": 23,
+  "draw_count": 2,
+  "draw_index_auto": [
+    {
+      "offset_dwords": 72,
+      "raw_header": "0xc0012d00",
+      "type": 3,
+      "opcode": 45,
+      "count": 1,
+      "size_dwords": 3,
+      "predication": 0,
+      "index_count": 3,
+      "draw_initiator": 2,
+      "source_select": 2
+    },
+    {
+      "offset_dwords": 96,
+      "raw_header": "0xc0012d00",
+      "type": 3,
+      "opcode": 45,
+      "count": 1,
+      "size_dwords": 3,
+      "predication": 0,
+      "index_count": 3,
+      "draw_initiator": 2,
+      "source_select": 2
+    }
+  ],
+  "primitive_types": [
+    17,
+    4
+  ],
+  "primitive_names": [
+    "GNM_PT_RECTLIST",
+    "GNM_PT_TRILIST"
+  ],
+  "predication_packet": false,
+  "last_packet": {
+    "opcode": 71,
+    "name": "PKT3_EVENT_WRITE_EOP"
+  },
+  "pass": true
+}

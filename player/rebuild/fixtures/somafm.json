@@ -1,0 +1,6 @@
+{"channels":[
+ {"id":"groovesalad","title":"Groove Salad","description":"A nicely chilled plate of ambient downtempo beats.",
+  "playlists":[{"url":"https://ice1.somafm.com/groovesalad-128-mp3","format":"mp3"}]},
+ {"id":"dronezone","title":"Drone Zone","description":"Served best chilled, safe with most medications.",
+  "playlists":[{"url":"https://ice1.somafm.com/dronezone-128-mp3","format":"mp3"},{"url":"https://ice1.somafm.com/dronezone-256-mp3","format":"mp3"}]}
+]}

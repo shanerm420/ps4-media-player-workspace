@@ -1,0 +1,14 @@
+push rdi
+mov rdi, [rdi+0x08]
+mov r10, 0xFFFFFFFFFFFF
+and rdi, r10
+mov r10d, [rdi]
+mov [rsi+0x40], r10d
+mov r10d, [rdi+0x04]
+mov [rsi+0x44], r10d
+mov r10d, [rdi+0x08]
+mov [rsi+0x48], r10d
+mov r10d, [rdi+0x0C]
+mov [rsi+0x4C], r10d
+pop rdi
+ret

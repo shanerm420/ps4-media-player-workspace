@@ -1,0 +1,125 @@
+probe-port: started, build v1.16-f4fe9fc6bc67
+probe-port: one run, two doors - user id (sweep) then device id (device service)
+probe-port: neo mode 0
+probe-port: app category gd - the only difference from the other stamp of this probe
+before: sceSysmoduleLoadModuleInternal(USER_SERVICE, AUDIOOUT)
+user: LoadModule(USER_SERVICE) rc=0x00000000 ok
+user: LoadModule(AUDIOOUT) rc=0x00000000 ok
+before: sceUserServiceInitialize
+user: Initialize rc=0x00000000 ok
+user: GetInitialUser rc=0x00000000 uid=0x11BBD17D
+user: GetForegroundUser rc=0x00000000 uid=0x11BBD17D
+before: sceUserServiceGetLoginUserIdList
+user: GetLoginUserIdList rc=0x00000000 ok
+user: logged-in slot 0 = 0x11BBD17D  <- the initial user
+user: logged-in slot 1 = 0xFFFFFFFF
+user: logged-in slot 2 = 0xFFFFFFFF
+user: logged-in slot 3 = 0xFFFFFFFF
+before: sceAudioOutInit
+init: sceAudioOutInit rc=0x00000000 ok
+before: sceAudioOutOpen(port=0 C-main, uid=0x11BBD17D, grain=2048, rate=48000)
+open: C-main grain=2048 rc=0x809B0001 DEVICE_SERVICE INVALID_USER (this user id is not one the audio path accepts)
+before: sceAudioOutOpen(port=0 C-main, uid=0x11BBD17D, grain=256, rate=48000)
+open: C-main grain=256 rc=0x809B0001 DEVICE_SERVICE INVALID_USER (this user id is not one the audio path accepts)
+before: sceAudioOutOpen(port=0 C-main, uid=0xFF, grain=2048, rate=48000)
+open: C-main grain=2048 rc=0x20000007 unmapped - read it against orbis/_types/errors.h
+sweep: C-main ACCEPTS uid=0xFF grain=2048 - the arms use it
+before: sceAudioOutOpen(port=1 A-bgm, uid=0x11BBD17D, grain=2048, rate=48000)
+open: A-bgm grain=2048 rc=0x809B0001 DEVICE_SERVICE INVALID_USER (this user id is not one the audio path accepts)
+before: sceAudioOutOpen(port=1 A-bgm, uid=0x11BBD17D, grain=256, rate=48000)
+open: A-bgm grain=256 rc=0x809B0001 DEVICE_SERVICE INVALID_USER (this user id is not one the audio path accepts)
+before: sceAudioOutOpen(port=1 A-bgm, uid=0xFF, grain=2048, rate=48000)
+open: A-bgm grain=2048 rc=0x20010008 unmapped - read it against orbis/_types/errors.h
+sweep: A-bgm ACCEPTS uid=0xFF grain=2048 - the arms use it
+probe-port: main uid=0xFF grain=2048; bgm uid=0xFF grain=2048
+verdict: category gd; BGM port opened; MAIN port opened; lease never attempted
+verdict: the tones are the test - whatever is still audible over a running game is the answer for a gd title
+probe-port: 440=BGM 880=MAIN 660=BGM+lease; start a game any time; first tone in 10 s
+countdown: 10
+countdown: 9
+countdown: 8
+countdown: 7
+countdown: 6
+countdown: 5
+countdown: 4
+countdown: 3
+countdown: 2
+countdown: 1
+cycle: 1 of 2 begins
+before: sceAudioOutOpen(port=1 A-bgm, uid=0xFF, grain=2048, rate=48000)
+open: A-bgm grain=2048 rc=0x20010008 unmapped - read it against orbis/_types/errors.h
+arm: A-bgm PLAYING NOW - tone 440 Hz, 30 s, wall=1796107074
+out: A-bgm rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: A-bgm rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: A-bgm rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: A-bgm rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: A-bgm rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: A-bgm rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: A-bgm rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: A-bgm rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: A-bgm rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: A-bgm too many errors - stopping this arm
+before: sceAudioOutClose(A-bgm handle=536936456)
+arm: A-bgm closed rc=0x00000000 ok wall=1796107074
+before: sceAudioOutOpen(port=0 C-main, uid=0xFF, grain=2048, rate=48000)
+open: C-main grain=2048 rc=0x20000007 unmapped - read it against orbis/_types/errors.h
+arm: C-main PLAYING NOW - tone 880 Hz, 30 s, wall=1796107074
+out: C-main rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: C-main rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: C-main rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: C-main rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: C-main rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: C-main rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: C-main rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: C-main rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: C-main rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: C-main too many errors - stopping this arm
+before: sceAudioOutClose(C-main handle=536870919)
+arm: C-main closed rc=0x00000000 ok wall=1796107074
+before: sceShellCoreUtilAcquireBgmCpuBudget
+lease: AcquireBgmCpuBudget rc=0x00000000 ok
+before: sceAudioOutOpen(port=1 B-bgm-lease, uid=0xFF, grain=2048, rate=48000)
+open: B-bgm-lease grain=2048 rc=0x80260005 AUDIO_OUT PORT_FULL (every port of that type is in use)
+arm: B-bgm-lease skipped - the port refused the size the sweep accepted
+cycle: 2 of 2 begins
+before: sceAudioOutOpen(port=1 A-bgm, uid=0xFF, grain=2048, rate=48000)
+open: A-bgm grain=2048 rc=0x80260005 AUDIO_OUT PORT_FULL (every port of that type is in use)
+arm: A-bgm skipped - the port refused the size the sweep accepted
+before: sceAudioOutOpen(port=0 C-main, uid=0xFF, grain=2048, rate=48000)
+open: C-main grain=2048 rc=0x20000006 unmapped - read it against orbis/_types/errors.h
+arm: C-main PLAYING NOW - tone 880 Hz, 30 s, wall=1796107074
+out: C-main rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: C-main rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: C-main rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: C-main rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: C-main rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: C-main rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: C-main rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: C-main rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: C-main rc=0x00000800 unmapped - read it against orbis/_types/errors.h at 0 s
+out: C-main too many errors - stopping this arm
+before: sceAudioOutClose(C-main handle=536870918)
+arm: C-main closed rc=0x00000000 ok wall=1796107075
+before: sceShellCoreUtilAcquireBgmCpuBudget
+lease: AcquireBgmCpuBudget rc=0x00000000 ok
+before: sceAudioOutOpen(port=1 B-bgm-lease, uid=0xFF, grain=2048, rate=48000)
+open: B-bgm-lease grain=2048 rc=0x80260005 AUDIO_OUT PORT_FULL (every port of that type is in use)
+arm: B-bgm-lease skipped - the port refused the size the sweep accepted
+device: the audio path refused by USER, so the same port is asked for by DEVICE id through libSceAudioOutDeviceService
+before: sceKernelLoadStartModule(/system/common/lib/libSceAudioOutDeviceService.sprx)
+device: LoadModule(/system/common/lib/libSceAudioOutDeviceService.sprx) rc=0x80020002 KERNEL ENOENT (no such file - module not on this console)
+before: sceKernelLoadStartModule(/system/common/lib/libSceAudioOut.sprx)
+device: LoadModule(/system/common/lib/libSceAudioOut.sprx) rc=0x80020002 KERNEL ENOENT (no such file - module not on this console)
+device: sceAudioOutDeviceIdOpen is not reachable on this console - the device door was not tested by this run
+summary: uid=0x11BBD17D bgm uid=0xFF grain=2048 main uid=0xFF grain=2048 lease=0x00000000
+before: sceLncUtilInitialize
+launch: Initialize rc=0x00000000 ok
+before: sceLncUtilStartLaunchAppByTitleId("CUSA02012", NULL, NULL)
+launch: StartLaunch(NULL) rc=0x80940005 LNC_UTIL INVALID_PARAM (the call's arguments, not the app)
+before: sceLncUtilStartLaunchAppByTitleId with a 32-byte param block, user 0x11BBD17D
+launch: StartLaunch(param) rc=0x80020016 KERNEL EINVAL (argument shape)
+before: sceLncUtilLaunchApp("CUSA02012", NULL, NULL)
+launch: LaunchApp(NULL) rc=0x80940005 LNC_UTIL INVALID_PARAM (the call's arguments, not the app)
+launch: done - a non-negative answer means the system accepted it
+verdict: ONE SENTENCE - a USER id opens the mixer (MAIN uid=0xFF grain=2048, BGM uid=0xFF grain=2048), so the player opens ports with that id and the device service needs no part in it
+probe-port: done
